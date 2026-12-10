@@ -1,53 +1,72 @@
-import { useMemo } from 'react';
-import { useForm, useWatch } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import Field from '../common/Field';
-import { makeLeagueSchema } from '../../schemas/league';
-import { applyServerErrors } from '../../lib/applyServerErrors';
-import { SYMBOL_NAMES } from '../../hooks/useSymbols';
-import { addDays } from '../../lib/dates';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMemo } from "react";
+import { useForm, useWatch } from "react-hook-form";
+import { Button } from "@/components/ui/button";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SYMBOL_NAMES } from "@/hooks/useSymbols";
+import { applyServerErrors } from "@/lib/applyServerErrors";
+import { addDays } from "@/lib/dates";
+import { makeLeagueSchema } from "@/schemas/league";
 
-export default function LeagueForm({ ranges, onCreate, isPending }) {
+export default function LeagueForm({ ranges, onCreate }) {
   const schema = useMemo(() => makeLeagueSchema(ranges), [ranges]);
   const first = Object.values(ranges)[0];
-  const { register, handleSubmit, control, setError, reset, formState: { errors } } = useForm({
+  const start = addDays(first.to, -180) < first.from ? first.from : addDays(first.to, -180);
+  const form = useForm({
     resolver: zodResolver(schema),
-    defaultValues: {
-      name: '',
-      symbol: first.symbol,
-      startDate: addDays(first.to, -180) < first.from ? first.from : addDays(first.to, -180),
-      endDate: first.to,
-    },
+    defaultValues: { name: "", symbol: first.symbol, startDate: start, endDate: first.to },
   });
-  const range = ranges[useWatch({ control, name: 'symbol' })];
+  const range = ranges[useWatch({ control: form.control, name: "symbol" })];
 
   async function submit(values) {
     try {
       await onCreate(values);
-      reset({ ...values, name: '' });
     } catch (err) {
-      if (!applyServerErrors(err, setError)) setError('root', { message: err.message });
+      if (!applyServerErrors(err, form.setError)) form.setError("root", { message: err.message });
     }
   }
 
+  const dateField = (name, label) => (
+    <FormField control={form.control} name={name} render={({ field }) => (
+      <FormItem className="flex flex-col gap-1.5 space-y-0">
+        <FormLabel className="text-xs text-muted-foreground">{label}</FormLabel>
+        <FormControl><Input type="date" className="h-10 text-sm" min={range?.from} max={range?.to} {...field} /></FormControl>
+        <div className="text-xs leading-snug"><FormMessage /></div>
+      </FormItem>
+    )} />
+  );
+
   return (
-    <form onSubmit={handleSubmit(submit)} noValidate>
-      <Field label="Name" error={errors.name?.message}>
-        <input placeholder="Friday bears" maxLength={60} {...register('name')} />
-      </Field>
-      <Field label="Asset" error={errors.symbol?.message}>
-        <select {...register('symbol')}>
-          {Object.keys(ranges).map((s) => <option key={s} value={s}>{SYMBOL_NAMES[s] ?? s}</option>)}
-        </select>
-      </Field>
-      <Field label="Start" error={errors.startDate?.message}>
-        <input type="date" min={range?.from} max={range?.to} {...register('startDate')} />
-      </Field>
-      <Field label="End" error={errors.endDate?.message}>
-        <input type="date" min={range?.from} max={range?.to} {...register('endDate')} />
-      </Field>
-      {errors.root && <div className="field-error" role="alert">{errors.root.message}</div>}
-      <button type="submit" disabled={isPending}>{isPending ? 'Creating…' : 'Create league'}</button>
-    </form>
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(submit)} className="space-y-4" noValidate>
+        <FormField control={form.control} name="name" render={({ field }) => (
+          <FormItem>
+            <FormLabel className="text-xs text-muted-foreground">League name</FormLabel>
+            <FormControl><Input placeholder="Friday bears" maxLength={60} {...field} /></FormControl>
+            <FormMessage />
+          </FormItem>
+        )} />
+        <FormField control={form.control} name="symbol" render={({ field }) => (
+          <FormItem>
+            <FormLabel className="text-xs text-muted-foreground">Asset</FormLabel>
+            <Select onValueChange={field.onChange} value={field.value}>
+              <FormControl><SelectTrigger className="h-10 w-full"><SelectValue /></SelectTrigger></FormControl>
+              <SelectContent>
+                {Object.keys(ranges).map((s) => <SelectItem key={s} value={s}>{SYMBOL_NAMES[s] ?? s}</SelectItem>)}
+              </SelectContent>
+            </Select>
+            <FormMessage />
+          </FormItem>
+        )} />
+        <div className="grid grid-cols-2 gap-4 items-start">
+          {dateField("startDate", "From")}
+          {dateField("endDate", "To")}
+        </div>
+        {form.formState.errors.root && <p className="text-sm text-destructive" role="alert">{form.formState.errors.root.message}</p>}
+        <Button type="submit" className="w-full" loading={form.formState.isSubmitting}>Create league</Button>
+      </form>
+    </Form>
   );
 }

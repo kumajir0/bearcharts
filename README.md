@@ -101,7 +101,8 @@ BearCharts lets them try a plan on past prices first, with no money at risk. For
 | **TanStack Query** | — | Server state management & caching |
 | **React Hook Form** | — | Form state management |
 | **Zod** | — | Form validation |
-| **Plain CSS** | — | Styling (`src/index.css`), with dark and light themes |
+| **TailwindCSS** | 4 | Utility-first styling, with dark and light themes |
+| **shadcn/ui** | — | Component library (Radix UI + lucide icons), with the Trading Lab look |
 | **Chart.js** *(stretch)* | — | Allocation pie chart |
 
 ### Backend
@@ -182,7 +183,8 @@ bearcharts/
 │   │   └── FRONTEND_ARCHITECTURE.md
 │   ├── PRODUCTION_REVIEW.md
 │   └── src/
-│       ├── components/           # ui, common, backtest, charts, leagues, ai
+│       ├── components/           # ui (shadcn), common, backtest, charts, leagues
+│       ├── layouts/              # MainLayout: sidebar + header
 │       ├── hooks/                # useAuth, useBacktest, useHistory, useLeagues
 │       ├── lib/                  # API client, number formatting
 │       ├── pages/                # One per route

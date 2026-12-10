@@ -15,7 +15,8 @@ How the code in `front-end/` should be organized. Tasks are in [developer-tasks.
 | Pages | React Router |
 | Server data | TanStack Query |
 | Forms | React Hook Form + Zod |
-| Styling | Plain CSS in `src/index.css` (see below) |
+| Styling | Tailwind CSS 4 + shadcn/ui (Radix UI, lucide icons), theme in `src/index.css` |
+| Notifications | sonner toasts |
 | Price and equity charts | TradingView Lightweight Charts |
 | Pie chart *(stretch)* | Chart.js |
 
@@ -23,7 +24,13 @@ How the code in `front-end/` should be organized. Tasks are in [developer-tasks.
 
 ## Design
 
-The look is deliberately simple: a centered page, a large "BearCharts" title, one "Label [input]" row per field, white TradingView charts with blue buy arrows, and the stats as a centered list. It follows the system theme (dark or light). We chose plain CSS over Tailwind and shadcn/ui to keep this look and the small number of styles in one file, `src/index.css`.
+The design follows our earlier Trading Lab project: a landing page, card-style log-in and sign-up pages, and an app shell with a collapsible sidebar, a header with breadcrumbs, and a light/dark switch. Pages are built from shadcn/ui cards. The components in `components/ui/` were copied from Trading Lab and converted from TypeScript; change them only on purpose.
+
+The price and equity charts stay as TradingView Lightweight Charts with their default white background, so candles and buy markers look the same in both themes.
+
+The theme is light, dark, or the system setting, saved in `localStorage`. `components/theme-provider.jsx` manages it, and a small script in `index.html` applies it before the page draws.
+
+Imports can use `@/` for `src/` (set in `vite.config.js` and `jsconfig.json`).
 
 ## 2. Principles
 
@@ -39,18 +46,21 @@ The look is deliberately simple: a centered page, a large "BearCharts" title, on
 
 ```
 front-end/src/
-├── main.jsx               # Providers and router
-├── router.jsx             # URL → page
-├── pages/                 # One per route
+├── main.jsx               # Providers (theme, query, auth, tooltips, toasts) and router
+├── router.jsx             # URL → page, with breadcrumb labels
+├── index.css              # Tailwind, shadcn theme colors (light and dark)
+├── layouts/               # MainLayout: sidebar + header + page
+├── pages/                 # One per route (auth/ holds log-in and sign-up)
 ├── components/
-│   ├── common/            # Layout, AuthProvider, ProtectedRoute, Field, ErrorMessage, EmptyState
-│   ├── backtest/          # StrategyForm, PlanFields, TriggerFields, StatList, Results, TradeTable, SaveBacktest
-│   ├── charts/            # PriceChart, EquityChart
-│   ├── leagues/           # LeagueForm, JoinForm, Leaderboard
-│   └── ai/                # ChatPanel (stretch)
-├── hooks/                 # useAuth, useBacktest, useHistory, useLeagues, useSymbols, useProfile
+│   ├── ui/                # shadcn/ui components from Trading Lab
+│   ├── common/            # AuthProvider, ProtectedRoute, PageHeader, PasswordInput, ErrorMessage, EmptyState, ConfirmDialog
+│   ├── backtest/          # StrategyConfigCard, PlanFields, TriggerConfigSection, SummaryStatsCards, StrategyStatsCard, ChartCards, TradeHistoryTable, SaveBacktestCard
+│   ├── charts/            # PriceChart, EquityChart (TradingView)
+│   ├── leagues/           # LeagueForm, JoinForm, EntryForm, Leaderboard
+│   └── app-sidebar.jsx, app-header.jsx, nav-main.jsx, nav-user.jsx, theme-switch.jsx, theme-provider.jsx
+├── hooks/                 # useAuth, useBacktest, useHistory, useLeagues, useSymbols, useProfile, use-mobile
 ├── schemas/               # Zod rules for forms
-└── lib/                   # apiClient.js, format.js, dates.js, applyServerErrors.js
+└── lib/                   # apiClient.js, format.js, dates.js, applyServerErrors.js, utils.js (cn), themeContext.js
 ```
 
 | Folder | Can use | Should not use |
@@ -66,14 +76,16 @@ front-end/src/
 
 | URL | Page | Login |
 |---|---|---|
-| `/` | Backtest | No |
-| `/login`, `/signup` | Log in, sign up | No |
-| `/history` | Saved backtests | Yes |
-| `/leagues` | Your leagues | Yes |
-| `/leagues/:id` | Leaderboard and your entry | Yes |
-| `/settings` | Name and password | Yes |
-| `/portfolio` | Portfolio backtest *(stretch)* | No |
-| `*` | Not found | No |
+| `/` | Landing page | No |
+| `/log-in`, `/sign-up` | Log in, sign up | No |
+| `/home` | Dashboard | No |
+| `/home/backtest` | DCA backtest | No |
+| `/home/history` | Saved backtests | Yes |
+| `/home/leagues` | Your leagues, create and join | Yes |
+| `/home/leagues/:id` | Leaderboard and your entry | Yes |
+| `/home/settings` | Name and password | Yes |
+| `/home/portfolio` | Portfolio backtest *(stretch)* | No |
+| `/404`, `*` | Not found | No |
 
 ---
 
