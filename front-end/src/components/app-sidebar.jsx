@@ -1,4 +1,4 @@
-import { BookmarkCheck, CandlestickChart, Home, LineChart, Settings2, Trophy } from "lucide-react";
+import { BookmarkCheck, CandlestickChart, Home, LineChart, Settings2, Sparkles } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { NavMain } from "@/components/nav-main";
 import { NavUser } from "@/components/nav-user";
@@ -15,8 +15,8 @@ const navGroups = [
     ],
   },
   {
-    label: "Compete",
-    items: [{ title: "Leagues", url: "/home/leagues", icon: Trophy }],
+    label: "Insights",
+    items: [{ title: "AI Advisor", url: "/home/backtest#advisor", icon: Sparkles }],
   },
   {
     label: "System",

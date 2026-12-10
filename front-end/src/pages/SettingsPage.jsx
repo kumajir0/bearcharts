@@ -28,7 +28,7 @@ function ProfileCard({ user }) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><UserRound className="size-5 text-muted-foreground" /> Profile</CardTitle>
-        <CardDescription>Displayed across the app and on league leaderboards.</CardDescription>
+        <CardDescription>Displayed across the app.</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>

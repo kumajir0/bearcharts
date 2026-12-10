@@ -7,7 +7,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { FieldLabel } from "./FieldLabel";
 import { TriggerConfigSection } from "./TriggerConfigSection";
 
-// Amount, frequency, and smart triggers: used by the backtest form and league entries.
+// Amount, frequency, and smart triggers for the backtest form.
 export function AmountField({ control }) {
   return (
     <FormField control={control} name="amount" render={({ field }) => (

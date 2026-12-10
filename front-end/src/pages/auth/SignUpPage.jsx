@@ -49,7 +49,7 @@ export default function SignUpPage() {
     <AuthShell
       icon={UserPlus}
       heading="Create Account"
-      subheading="Join BearCharts to save backtests and compete in leagues."
+      subheading="Join BearCharts to save backtests and ask the AI advisor."
       cardTitle="Get Started"
       cardDescription="Create an account with your email."
       footer={

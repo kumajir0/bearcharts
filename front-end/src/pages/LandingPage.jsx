@@ -1,4 +1,4 @@
-import { ArrowRight, CandlestickChart, ShieldCheck, Trophy, TrendingUp } from "lucide-react";
+import { ArrowRight, CandlestickChart, ShieldCheck, Sparkles, TrendingUp } from "lucide-react";
 import { Link } from "react-router";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { Button } from "@/components/ui/button";
@@ -17,9 +17,9 @@ const features = [
     text: "Sell automatically after a gain or loss you choose, and compare the plan with and without these rules.",
   },
   {
-    icon: Trophy,
-    title: "Strategy Showdown",
-    text: "Start a league, share the invite code, and see whose plan would have done best. The server scores every entry.",
+    icon: Sparkles,
+    title: "AI Advisor",
+    text: "Ask why a plan made or lost money. Answers come only from your backtest's numbers, never buy or sell advice.",
   },
 ];
 
@@ -54,14 +54,14 @@ export default function LandingPage() {
       <main className="flex-1">
         <section className="py-20 px-6 md:px-12 max-w-7xl mx-auto text-center space-y-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium border border-primary/20 animate-in fade-in slide-in-from-bottom-3 duration-1000">
-            <Trophy className="size-4" />
-            <span>New: Strategy Showdown leagues are live</span>
+            <Sparkles className="size-4" />
+            <span>New: ask the AI advisor about your backtest</span>
           </div>
           <h1 className="text-5xl md:text-7xl font-extrabold bg-gradient-to-br from-foreground to-foreground/70 bg-clip-text text-transparent animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-100">
             Backtest Before <br className="hidden md:block" /> You Invest
           </h1>
           <p className="max-w-2xl mx-auto text-xl text-muted-foreground animate-in fade-in slide-in-from-bottom-5 duration-1000 delay-200">
-            Design a Bitcoin investment plan, test it on real price history with no money at risk, and compete with friends to see whose plan would have done best.
+            Design a Bitcoin investment plan, test it on real price history with no money at risk, and ask an AI advisor to explain the results.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-300">
             <Button size="lg" className="h-14 px-8 text-lg rounded-full" asChild>
@@ -70,7 +70,7 @@ export default function LandingPage() {
               </Link>
             </Button>
             <Button size="lg" variant="outline" className="h-14 px-8 text-lg rounded-full" asChild>
-              <Link to={user ? "/home/leagues" : "/sign-up"}>Join a League</Link>
+              <Link to={user ? "/home/backtest#advisor" : "/sign-up"}>Ask the AI Advisor</Link>
             </Button>
           </div>
 

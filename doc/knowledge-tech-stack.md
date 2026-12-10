@@ -68,7 +68,7 @@ A beginner's guide to the tools in this project: what each one is, why we chose 
 
 **What:** MongoDB stores JSON-like **documents** in **collections**. Mongoose adds schemas and an easier way to query from Node.js.
 
-**Why:** we need to store prices, users, saved backtests, and leagues, and documents match the objects we already use.
+**Why:** we need to store prices, users, and saved backtests, and documents match the objects we already use.
 
 **Know this:** an **index** makes searches fast, and a **unique index** blocks duplicates. An **upsert** updates a document or creates it if it is missing.
 
@@ -164,7 +164,7 @@ A beginner's guide to the tools in this project: what each one is, why we chose 
 
 ### React Router — core
 
-**What:** shows a different page for each URL, such as `/login` or `/leagues/:id`.
+**What:** shows a different page for each URL, such as `/log-in` or `/home/backtest`.
 
 **Learn:** [React Router](https://reactrouter.com/)
 
@@ -236,4 +236,4 @@ Try to answer these in your own words, using the part you built.
 5. Why check input on the server if the form already checks it?
 6. Why does a take-profit rule need a cooldown?
 7. Why should max drawdown ignore deposits?
-8. How do we stop someone from submitting a fake leaderboard score?
+8. How do we stop the AI advisor from making up numbers?

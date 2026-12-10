@@ -7,8 +7,6 @@ import SignUpPage from '@/pages/auth/SignUpPage';
 import HomePage from '@/pages/HomePage';
 import DcaBacktestPage from '@/pages/DcaBacktestPage';
 import HistoryPage from '@/pages/HistoryPage';
-import LeaguesPage from '@/pages/LeaguesPage';
-import LeaguePage from '@/pages/LeaguePage';
 import SettingsPage from '@/pages/SettingsPage';
 import NotFoundPage from '@/pages/NotFoundPage';
 
@@ -30,14 +28,6 @@ export const router = createBrowserRouter([
         element: <ProtectedRoute />,
         children: [
           { path: 'history', element: <HistoryPage />, ...breadcrumb('Saved Backtests') },
-          {
-            path: 'leagues',
-            ...breadcrumb('Leagues'),
-            children: [
-              { index: true, element: <LeaguesPage /> },
-              { path: ':id', element: <LeaguePage />, ...breadcrumb('League') },
-            ],
-          },
           { path: 'settings', element: <SettingsPage />, ...breadcrumb('Settings') },
         ],
       },

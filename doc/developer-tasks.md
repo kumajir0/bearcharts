@@ -2,7 +2,7 @@
 
 Work for the team, split into tasks that one person can own. Feature descriptions are in [requirements.md](requirements.md).
 
-**Contents:** [Conventions](#conventions) · [Status](#status) · [Timeline](#timeline) · [Setup](#setup) · [Level 0](#level-0-accounts) · [Level 1](#level-1-dca-backtest) · [Level 2](#level-2-multi-asset-portfolio-stretch) · [Level 3](#level-3-smart-triggers) · [Level 4](#level-4-ai-advisor-stretch) · [Level 5](#level-5-strategy-showdown) · [API contract](#api-contract) · [Workflow](#team-workflow)
+**Contents:** [Conventions](#conventions) · [Status](#status) · [Timeline](#timeline) · [Setup](#setup) · [Level 0](#level-0-accounts) · [Level 1](#level-1-dca-backtest) · [Level 2](#level-2-multi-asset-portfolio-stretch) · [Level 3](#level-3-smart-triggers) · [Level 4](#level-4-ai-advisor) · [API contract](#api-contract) · [Workflow](#team-workflow)
 
 ---
 
@@ -18,7 +18,7 @@ Work for the team, split into tasks that one person can own. Feature description
 | A | TBD | Backtest engine and triggers |
 | B | TBD | Price data and database models |
 | C | TBD | React UI, strategy form, and charts |
-| D | TBD | Accounts, leaderboard, and deployment |
+| D | TBD | Accounts, AI advisor, and deployment |
 
 ---
 
@@ -33,10 +33,9 @@ As of December 10, 2026.
 | 1 — DCA backtest | Core | Done |
 | 2 — Portfolio | Stretch | To do |
 | 3 — Triggers | Core | Done (portfolio triggers need Level 2) |
-| 4 — AI advisor | Stretch | To do |
-| 5 — Strategy Showdown | Core | Done |
+| 4 — AI advisor | Core (tools are stretch) | Done, except MCP tools |
 
-All core levels work from our own database and follow the [API contract](#api-contract). `npm test` in `back-end/` runs the engine and API tests. Deployment is ready: follow [deployment.md](deployment.md) with the team's Atlas, Render, and Vercel accounts. Not done yet: the stretch tasks, and replacing the CoinGecko key that was committed.
+All core levels work from our own database and follow the [API contract](#api-contract). `npm test` in `back-end/` runs the engine, API, and AI advisor tests. Level 5 (Strategy Showdown) was dropped on December 9, 2026. Deployment is ready: follow [deployment.md](deployment.md) with the team's Atlas, Render, and Vercel accounts. Not done yet: the stretch tasks, and replacing the CoinGecko key that was committed.
 
 ---
 
@@ -45,7 +44,7 @@ All core levels work from our own database and follow the [API contract](#api-co
 | Week | Goal | Tasks |
 |---|---|---|
 | 1 | A backtest works from our own database | INFRA-1 to INFRA-4, L1-BE-1 to L1-BE-4, L1-FE-1 to L1-FE-4 |
-| 2 | Triggers, accounts, saved runs, and leaderboard | L3 core, L0 core, L1-BE-5, L1-FE-5, L5 |
+| 2 | Triggers, accounts, saved runs, and the AI advisor | L3 core, L0 core, L1-BE-5, L1-FE-5, L4 core |
 | 3 | Polish, deployment, and demo rehearsal | INFRA-5, bug fixes, then stretch tasks |
 
 **Stop adding features two days before the demo.** Use that time to test and rehearse.
@@ -144,35 +143,22 @@ How a triggered sell works:
 
 ---
 
-## Level 4: AI Advisor *(stretch)*
+## Level 4: AI Advisor
 
 Read the [AI and MCP guide](level-4-ai-mcp-implementation-guide.md) first. Each step is useful on its own, so it is fine to stop after any of them.
 
 | ID | Task | Size | Needs | Owner | Status |
 |---|---|---|---|---|---|
-| L4-BE-1 | **Context builder.** Turn a backtest into a short summary for the model. | M | L3-BE-3 | A | To do |
-| L4-BE-2 | **`POST /api/ai/analyze`** with streaming, login required. | M | L4-BE-1, L0-BE-4 | D | To do |
-| L4-BE-3 | **Rate limit** per user. Redis if available, otherwise in memory. | S | L4-BE-2 | D | To do |
-| L4-BE-4 | **MCP tools** with user approval. | L | L4-BE-2 | B | To do |
-| L4-FE-1 | **Chat panel** with streamed Markdown, a stop button, and clear errors. | M | L4-BE-2 | C | To do |
-| L4-FE-2 | **Tool approval cards.** | M | L4-BE-4 | C | To do |
+| L4-BE-1 | **Context builder.** Turn a backtest into a short summary for the model. | M | L3-BE-3 | A | Done |
+| L4-BE-2 | **`POST /api/ai/analyze`** with streaming, login required. | M | L4-BE-1, L0-BE-4 | D | Done |
+| L4-BE-3 | **Rate limit** per user. Redis if available, otherwise in memory. | S | L4-BE-2 | D | Done (in memory, 5 a minute) |
+| L4-BE-4 | **MCP tools** with user approval. *(Stretch)* | L | L4-BE-2 | B | To do |
+| L4-FE-1 | **Chat panel** with streamed Markdown, a stop button, and clear errors. | M | L4-BE-2 | C | Done |
+| L4-FE-2 | **Tool approval cards.** *(Stretch)* | M | L4-BE-4 | C | To do |
 
 **Done when:** the advisor answers a question about the current backtest using the correct numbers, and the rest of the app still works with no OpenAI key.
 
----
-
-## Level 5: Strategy Showdown
-
-| ID | Task | Size | Needs | Owner | Status |
-|---|---|---|---|---|---|
-| L5-BE-1 | **League model:** `name`, `symbol`, `startDate`, `endDate`, `inviteCode` (random and unique), `ownerId`, `memberIds`, and `entries`. | S | L0-BE-1 | B | Done |
-| L5-BE-2 | **Create, join, and list leagues.** Joining twice has no extra effect. | M | L5-BE-1, L0-BE-4 | D | Done |
-| L5-BE-3 | **Submit an entry.** Accept only the amount, frequency, and triggers. Use the league's asset and dates, and calculate the ROI on the server. | M | L5-BE-2, L3-BE-3 | D | Done |
-| L5-BE-4 | **Leaderboard.** Highest ROI first; ties go to the lower max drawdown. Return 404 to non-members. | S | L5-BE-3 | D | Done |
-| L5-FE-1 | **Leagues page:** create, join, and list. | M | L5-BE-2, L0-FE-3 | D | Done |
-| L5-FE-2 | **League page:** submit a strategy and see the leaderboard. | M | L5-BE-4 | C | Done |
-
-**Done when:** two accounts in one league see the same ranking, and a third account cannot open it.
+Without `OPENAI_API_KEY` the panel says the advisor is not available. `OPENAI_MODEL` picks the model (default `gpt-4.1-mini`), and `OPENAI_BASE_URL` can point at any OpenAI-compatible API.
 
 ---
 
@@ -200,11 +186,8 @@ The target for the rewrite. Change this section first, then the code, so the fro
 | POST | `/api/backtest/portfolio` | No | Run a portfolio backtest *(stretch)* |
 | GET, POST | `/api/backtest/history` | Yes | List or save backtests |
 | DELETE | `/api/backtest/history/:id` | Yes | Delete a saved backtest |
-| GET, POST | `/api/leagues` | Yes | List your leagues or create one |
-| POST | `/api/leagues/join` | Yes | Join with `{ inviteCode }` |
-| PUT | `/api/leagues/:id/entry` | Member | Submit or replace your strategy |
-| GET | `/api/leagues/:id/leaderboard` | Member | Rankings |
-| POST | `/api/ai/analyze` | Yes | Stream an AI answer *(stretch)* |
+| GET | `/api/ai/status` | No | Whether the AI advisor is turned on |
+| POST | `/api/ai/analyze` | Yes | Stream an AI answer about a backtest |
 
 ### `POST /api/backtest/dca`
 
@@ -256,9 +239,8 @@ Every list or item is wrapped in a named field.
 | `GET /api/prices/symbols` | `{ symbols: [{ symbol, from, to }] }` |
 | `GET /api/backtest/history` | `{ items: [{ id, name, config, summary: { plain, withTriggers }, createdAt }] }` |
 | `POST /api/backtest/history` | Request `{ name, config }`, where `config` is the `POST /api/backtest/dca` body. Returns 201 `{ item }` |
-| `GET /api/leagues`, `POST /api/leagues`, `POST /api/leagues/join` | `{ leagues }` or `{ league }`. A league is `{ id, name, symbol, startDate, endDate, inviteCode, memberCount, entryCount, isOwner, hasEntry }` |
-| `PUT /api/leagues/:id/entry` | Request `{ amount, frequency, triggers }`. Returns `{ entry }` |
-| `GET /api/leagues/:id/leaderboard` | `{ league, entries: [{ rank, user: { id, name }, isYou, amount, frequency, triggers, roi, maxDrawdown, finalValue, totalInvested, submittedAt }] }` |
+| `GET /api/ai/status` | `{ available }` |
+| `POST /api/ai/analyze` | Request `{ config, question, history }`: `config` is the `POST /api/backtest/dca` body, `question` is up to 500 characters, and `history` is earlier `{ role: "user" \| "assistant", content }` messages (the last 6 are used). Errors before streaming are normal JSON: 401, 429 (5 a minute), 400, 503 `AI_UNAVAILABLE`, 502 `AI_FAILED`. Then a `text/event-stream` of `token` events `{ text }`, ending with `done`, or `error` `{ code, message }` if it fails midway |
 
 ### Changes from the prototype
 

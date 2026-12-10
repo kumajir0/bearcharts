@@ -44,8 +44,7 @@ Core features come from our class proposal and must work by demo day. Stretch fe
 | 1 | DCA backtest and charts | **Core** |
 | 2 | Multi-asset portfolio | Stretch |
 | 3 | Take-profit and stop-loss | **Core** (single asset) |
-| 4 | AI advisor | Stretch |
-| 5 | Strategy Showdown leaderboard | **Core** |
+| 4 | AI advisor | **Core** (tools and MCP are stretch) |
 
 The level numbers are labels, not the build order. The order is in [developer-tasks.md](developer-tasks.md#timeline).
 
@@ -55,7 +54,7 @@ The level numbers are labels, not the build order. The order is in [developer-ta
 
 ### 3.1 Level 0: Accounts
 
-Accounts let users save strategies and join leagues.
+Accounts let users save strategies and ask the AI advisor.
 
 - **Sign up** with name, email, and password. Emails are unique, and passwords are at least 8 characters.
 - **Log in and log out.** Users stay logged in after a page refresh.
@@ -109,29 +108,17 @@ Sell automatically when a gain or loss reaches a threshold.
 
 ---
 
-### 3.5 Level 4: AI Advisor *(stretch)*
+### 3.5 Level 4: AI Advisor
 
 Explains a backtest in plain English.
 
 - **Chat panel** opened from the results page, aware of the backtest on screen.
 - **Grounded answers** that use the backtest's numbers and say so when the data cannot answer a question.
 - **Streaming**, so text appears as it is written.
-- **Tools (last):** the advisor can ask to look up market data or run risk checks, and the user approves or denies each request.
+- **Follow-up questions** that remember the last few messages. A new backtest starts a new chat.
+- **Tools *(stretch)*:** the advisor can ask to look up market data or run risk checks, and the user approves or denies each request.
 
 **Accepted when:** asking "Why did this strategy lose money?" gives an answer that quotes the correct numbers from the results page.
-
----
-
-### 3.6 Level 5: Strategy Showdown
-
-Friends compete over the same time period.
-
-- **Create a league** with a name, asset, and date range, and get an invite code.
-- **Join a league** with the code.
-- **Submit a strategy.** Each member has one entry and can replace it.
-- **Leaderboard** ranked by ROI. Every entry uses the league's asset and dates, and the server calculates the score.
-
-**Accepted when:** two accounts join the same league, submit different strategies, and see the same ranking. Someone outside the league cannot open it.
 
 ---
 
@@ -141,9 +128,7 @@ Friends compete over the same time period.
 2. Optionally turn on take-profit or stop-loss.
 3. Run the backtest and compare the results.
 4. Sign up or log in to save it.
-5. Create or join a league and submit a strategy.
-6. Check the leaderboard.
-7. *(Stretch)* Ask the AI advisor about the result.
+5. Ask the AI advisor about the result.
 
 ---
 

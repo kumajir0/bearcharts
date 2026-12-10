@@ -1,13 +1,13 @@
 # BearCharts — Backtest Before You Invest
 
-> A paper-trading and backtesting web app for Bitcoin. Design an investment plan, test it on real price history, and compete with friends to see whose plan would have done best.
+> A paper-trading and backtesting web app for Bitcoin. Design an investment plan, test it on real price history, and ask an AI advisor to explain the results.
 
 ---
 
-> **Project status (December 10, 2026): all core levels work locally.** Accounts, DCA backtests with charts, take-profit and stop-loss, saved backtests, and Strategy Showdown leagues all run from our own MongoDB price data. Ready to deploy with [the deployment guide](doc/deployment.md). Not done yet: the *(stretch)* features. Task status is in [developer-tasks.md](doc/developer-tasks.md#status).
+> **Project status (December 10, 2026): all core levels work locally.** Accounts, DCA backtests with charts, take-profit and stop-loss, saved backtests, and the AI advisor all run from our own MongoDB price data. Ready to deploy with [the deployment guide](doc/deployment.md). Not done yet: advisor tools (MCP) and the other *(stretch)* features. Task status is in [developer-tasks.md](doc/developer-tasks.md#status).
 >
 > **Run it** (Node.js 22.12+; Docker is optional):
-> 1. `cd back-end && cp .env.example .env`, then fill in `COINGECKO_API_KEY` and the two JWT secrets
+> 1. `cd back-end && cp .env.example .env`, then fill in `COINGECKO_API_KEY` and the two JWT secrets. Add `OPENAI_API_KEY` to turn on the AI advisor
 > 2. `npm install && npm run dev`. The first start loads a year of BTC and ETH prices, which takes about a minute
 > 3. In a second terminal: `cd front-end && npm install && npm run dev`, then open http://localhost:5173
 
@@ -76,9 +76,10 @@ BearCharts lets them try a plan on past prices first, with no money at risk. For
 - Compare the plan with and without these rules, side by side
 - Find every sale on the chart and in a table
 
-### Level 4 — AI Advisor *(stretch)*
+### Level 4 — AI Advisor
 - Ask questions about a backtest and get plain-English answers, streamed live
-- Let the advisor look up extra data with MCP tools, only after you approve each request
+- Answers use only the numbers of the backtest on screen, and follow-up questions work
+- Let the advisor look up extra data with MCP tools, only after you approve each request *(stretch)*
 
 ---
 
@@ -106,7 +107,7 @@ BearCharts lets them try a plan on past prices first, with no money at risk. For
 |---|---|---|
 | **Node.js** | 22.12+ | JavaScript runtime |
 | **Express** | 5 | REST API |
-| **MongoDB** | via Mongoose | Prices, users, backtest history, leagues |
+| **MongoDB** | via Mongoose | Prices, users, backtest history |
 | **JWT** | via `jsonwebtoken` | Authentication |
 | **bcrypt** | — | Password hashing |
 | **Zod** | — | Request validation |
@@ -115,7 +116,7 @@ BearCharts lets them try a plan on past prices first, with no money at risk. For
 | **mongodb-memory-server** | — | Local MongoDB without Docker, and test databases |
 | **Redis** *(optional)* | — | AI rate limiting |
 | **Swagger/OpenAPI** *(stretch)* | — | API documentation |
-| **OpenAI SDK** *(stretch)* | — | AI advisor with streaming |
+| **OpenAI API** | via `fetch` | AI advisor with streaming (no SDK needed) |
 | **MCP SDK** *(stretch)* | — | AI tool server protocol |
 
 Versions are listed for packages already in the repo.
@@ -126,7 +127,7 @@ Versions are listed for packages already in the repo.
 |---|---|
 | CoinGecko (free Demo key) | BTC, ETH, SOL historical prices |
 | Massive, formerly Polygon.io *(stretch)* | AAPL, TSLA historical daily prices |
-| OpenAI (paid) *(stretch)* | AI advisor |
+| OpenAI (paid, optional) | AI advisor |
 
 ---
 
@@ -136,12 +137,13 @@ Versions are listed for packages already in the repo.
 ┌─────────────────────────────────────────────────────────┐
 │               Browser (React app, port 5173)            │
 │                                                         │
-│  Pages: Backtest · Login · History · Leagues · Settings │
+│  Pages: Backtest + AI Advisor · Login · History ·       │
+│         Settings                                        │
 │                                                         │
 │  State: TanStack Query (server) + React (UI)            │
 │  Forms: React Hook Form + Zod validation                │
 └────────────────────────────┬────────────────────────────┘
-                             │  HTTP/REST + SSE (AI, stretch)
+                             │  HTTP/REST + SSE (AI answers)
                              ▼
 ┌─────────────────────────────────────────────────────────┐
 │                Express Server (port 3001)               │
@@ -150,19 +152,18 @@ Versions are listed for packages already in the repo.
 │            → Service → errorHandler                     │
 │                                                         │
 │  Modules:                                               │
-│  ┌──────┐ ┌────────┐ ┌──────────┐ ┌─────────┐ ┌──────┐  │
-│  │ Auth │ │ Prices │ │ Backtest │ │ Leagues │ │  AI  │  │
-│  └──────┘ └────────┘ └──────────┘ └─────────┘ └──────┘  │
+│  ┌──────┐ ┌────────┐ ┌──────────┐ ┌──────┐              │
+│  │ Auth │ │ Prices │ │ Backtest │ │  AI  │              │
+│  └──────┘ └────────┘ └──────────┘ └──────┘              │
 └───────┬────────────────────┬────────────────────┬───────┘
-        │                    │ daily price job    │ stretch
+        │                    │ daily price job    │ optional
         ▼                    ▼                    ▼
   ┌───────────┐     ┌─────────────────┐    ┌─────────────┐
   │  MongoDB  │     │   Market APIs   │    │   OpenAI    │
   │  prices   │     │   CoinGecko     │    │  MCP tools  │
   │  users    │     │   Massive       │    └─────────────┘
   │  history  │     │   (stretch)     │
-  │  leagues  │     └─────────────────┘
-  └───────────┘
+  └───────────┘     └─────────────────┘
 ```
 
 ---
@@ -178,10 +179,10 @@ bearcharts/
 │   │   └── FRONTEND_ARCHITECTURE.md
 │   ├── PRODUCTION_REVIEW.md
 │   └── src/
-│       ├── components/           # ui (shadcn), common, backtest, charts, leagues
+│       ├── components/           # ui (shadcn), common, backtest (incl. AI advisor), charts
 │       ├── layouts/              # MainLayout: sidebar + header
-│       ├── hooks/                # useAuth, useBacktest, useHistory, useLeagues
-│       ├── lib/                  # API client, number formatting
+│       ├── hooks/                # useAuth, useBacktest, useHistory, useAdvisor
+│       ├── lib/                  # API client, AI answer stream, number formatting
 │       ├── pages/                # One per route
 │       ├── schemas/              # Zod form rules
 │       └── router.jsx
@@ -190,12 +191,12 @@ bearcharts/
 │   ├── src/
 │   │   ├── config/               # Environment and database
 │   │   ├── middleware/           # requireAuth, validate, errorHandler
-│   │   ├── modules/              # auth, users, prices, backtest, leagues, ai
+│   │   ├── modules/              # auth, users, prices, backtest, ai
 │   │   ├── jobs/                 # Daily price update
 │   │   ├── utils/                # dates, AppError
 │   │   ├── app.js
 │   │   └── server.js
-│   ├── tests/                    # Backtest engine tests
+│   ├── tests/                    # Engine, API, and AI advisor tests
 │   ├── .env.example
 │   └── docker-compose.yml
 │
@@ -262,7 +263,8 @@ npm run dev                 # Runs on http://localhost:5173
 | `COINGECKO_API_KEY` | Yes | CoinGecko Demo key |
 | `MASSIVE_API_KEY` | For stocks | Massive key |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | For Google login | Google Cloud Console credentials |
-| `OPENAI_API_KEY` | For AI | OpenAI API key |
+| `OPENAI_API_KEY` | For AI | OpenAI API key. Without it the advisor says it is not available |
+| `OPENAI_MODEL` | No | Model for the advisor (default `gpt-4.1-mini`) |
 | `REDIS_URL` | No | Redis connection for rate limiting |
 
 ---
@@ -282,14 +284,11 @@ The planned endpoints. Request and response shapes are in the [API contract](doc
 | `POST` | `/api/backtest/dca` | Public | Run single-asset DCA backtest |
 | `GET` / `POST` | `/api/backtest/history` | JWT | List or save backtests |
 | `DELETE` | `/api/backtest/history/:id` | JWT | Delete a saved backtest |
-| `GET` / `POST` | `/api/leagues` | JWT | List or create leagues |
-| `POST` | `/api/leagues/join` | JWT | Join with an invite code |
-| `PUT` | `/api/leagues/:id/entry` | Member | Submit a strategy |
-| `GET` | `/api/leagues/:id/leaderboard` | Member | Rankings by ROI |
 | `POST` | `/api/backtest/portfolio` | Public | Run portfolio backtest *(stretch)* |
 | `GET` | `/api/auth/google` | Public | Start Google login *(stretch)* |
 | `GET` | `/api/auth/google/callback` | Public | Finish Google login *(stretch)* |
-| `POST` | `/api/ai/analyze` | JWT | Stream AI analysis *(stretch)* |
+| `GET` | `/api/ai/status` | Public | Whether the AI advisor is turned on |
+| `POST` | `/api/ai/analyze` | JWT | Stream an AI answer about a backtest |
 
 ---
 
@@ -320,13 +319,11 @@ A time zone shift of a few hours can move a January 1 purchase to December 31. E
 
 Selling part of a position does not change the average cost of the rest. Without a pause, "sell half at +30%" would sell again every day the price stayed high. After a sale, triggers pause for 30 days.
 
-### 6. The Server Calculates Leaderboard Scores
+### 6. A Grounded AI Advisor
 
-Members submit a strategy, not a score. The server runs it on the league's asset and dates, so nobody can post a made-up ROI.
+The browser sends only the strategy settings. The server runs the backtest again and gives the model a short summary of the real result, so nobody can feed it made-up numbers. Answers stream with Server-Sent Events, so users do not wait for the full response. The rules forbid buy or sell advice and invented reasons such as news, and model output is shown as Markdown that never runs HTML.
 
-### 7. Grounded AI With Human Approval *(stretch)*
-
-The advisor receives a short summary of the real backtest and can ask to use read-only tools through MCP. The user sees and approves each request: **inspect → approve → execute**. Answers stream with Server-Sent Events, so users do not wait for the full response.
+*(Stretch)* The advisor can ask to use read-only tools through MCP. The user sees and approves each request: **inspect → approve → execute**.
 
 ---
 
@@ -349,7 +346,8 @@ React 19 · Node.js · Express 5 · MongoDB · TradingView Lightweight Charts
 • Accounts: dual-token JWT authentication with a 15-minute access token and a
   7-day HttpOnly refresh cookie.
 
-• Leaderboard: invite-only leagues with rankings calculated on the server.
+• AI advisor: streamed answers grounded in a backtest the server re-runs,
+  with per-user rate limits and tests that use a fake model.
 ```
 
 ### Interview Practice
@@ -361,7 +359,7 @@ React 19 · Node.js · Express 5 · MongoDB · TradingView Lightweight Charts
 | *"How do you handle API rate limits?"* | Daily job and our own price database |
 | *"What is the order of a request in Express?"* | Parse → auth → validate → route → service → error handler |
 | *"How do you know the results are correct?"* | Pure function, hand-checked example, edge-case tests |
-| *"How do you stop leaderboard cheating?"* | The server runs every strategy itself |
+| *"How do you stop the AI from making things up?"* | The server builds its data from a fresh backtest; rules in the system prompt; tests check the numbers |
 | *"Where does state live in your React app?"* | TanStack Query for server data, React state for the UI |
 
 ---
@@ -390,13 +388,12 @@ Nothing has been scored yet. These are the targets for our [production review](f
 | Backend: Accounts | 9/10 | Dual tokens, bcrypt, private data stays private |
 | Backend: Backtest Engine | 9/10 | Correct triggers and dates, worked example passes |
 | Backend: Price Data | 9/10 | No gaps or duplicates, works when CoinGecko is down |
-| Backend: Leagues | 8/10 | Server-side scores, members only |
 | Backend: Tests | 7/10 | Engine and trigger edge cases covered |
 | Frontend: Structure and State | 8/10 | Clear folders, server and UI state kept separate |
 | Frontend: Charts | 9/10 | Markers match the trade table |
 | Frontend: Errors and Accessibility | 8/10 | Clear messages, works with a keyboard |
 | Setup and Deployment | 8/10 | Runs from the README alone |
-| AI Advisor *(stretch)* | 8/10 | Answers use the correct numbers |
+| AI Advisor | 8/10 | Answers use the correct numbers |
 
 ---
 

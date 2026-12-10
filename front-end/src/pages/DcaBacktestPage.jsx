@@ -11,6 +11,7 @@ import { StrategyStatsCard } from "@/components/backtest/StrategyStatsCard";
 import { EquityChartCard, PriceChartCard } from "@/components/backtest/ChartCards";
 import { TradeHistoryTable } from "@/components/backtest/TradeHistoryTable";
 import { SaveBacktestCard } from "@/components/backtest/SaveBacktestCard";
+import { AdvisorCard } from "@/components/backtest/AdvisorCard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useRunBacktest } from "@/hooks/useBacktest";
@@ -88,6 +89,7 @@ export default function DcaBacktestPage() {
               <StrategyStatsCard result={result} />
               <EquityChartCard result={result} />
               {result.withTriggers && <TradeHistoryTable trades={result.withTriggers.trades} />}
+              <AdvisorCard key={run.submittedAt} config={run.variables} result={result} />
               <SaveBacktestCard config={run.variables} />
             </>
           ) : (

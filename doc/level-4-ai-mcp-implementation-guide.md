@@ -1,6 +1,6 @@
 # BearCharts — Level 4 Guide: AI Advisor and MCP
 
-How to build the AI advisor in small steps. This is a **stretch goal**: start only after Levels 0, 1, 3, and 5 work. Tasks are in [developer-tasks.md](developer-tasks.md#level-4-ai-advisor-stretch).
+How to build the AI advisor in small steps. Steps 1 to 3 are built: see `back-end/src/modules/ai/` and `front-end/src/components/backtest/AdvisorCard.jsx`. Tools and MCP (steps 4 and 5) are a stretch goal. Tasks are in [developer-tasks.md](developer-tasks.md#level-4-ai-advisor).
 
 ---
 

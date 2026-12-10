@@ -16,7 +16,7 @@ const trigger = (maxThreshold) =>
     .nullable()
     .optional();
 
-// The parts of a strategy a league member chooses.
+// The parts of a strategy the user chooses.
 const strategyFields = {
   amount: z
     .number({ message: 'Enter an amount.' })
@@ -30,8 +30,6 @@ const strategyFields = {
     .transform((t) => (t && (t.takeProfit || t.stopLoss) ? { takeProfit: t.takeProfit ?? null, stopLoss: t.stopLoss ?? null } : null)),
 };
 
-const strategySchema = z.object(strategyFields);
-
 const dcaSchema = z
   .object({ symbol, startDate: date, endDate: date, ...strategyFields })
   .refine((d) => d.endDate > d.startDate, { path: ['endDate'], message: 'The end date must be after the start date.' });
@@ -41,4 +39,4 @@ const saveHistorySchema = z.object({
   config: dcaSchema,
 });
 
-module.exports = { strategySchema, dcaSchema, saveHistorySchema };
+module.exports = { dcaSchema, saveHistorySchema };

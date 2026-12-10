@@ -54,13 +54,12 @@ front-end/src/
 ├── components/
 │   ├── ui/                # shadcn/ui components from Trading Lab
 │   ├── common/            # AuthProvider, ProtectedRoute, PageHeader, PasswordInput, ErrorMessage, EmptyState, ConfirmDialog
-│   ├── backtest/          # StrategyConfigCard, PlanFields, TriggerConfigSection, SummaryStatsCards, StrategyStatsCard, ChartCards, TradeHistoryTable, SaveBacktestCard
+│   ├── backtest/          # StrategyConfigCard, PlanFields, TriggerConfigSection, SummaryStatsCards, StrategyStatsCard, ChartCards, TradeHistoryTable, SaveBacktestCard, AdvisorCard
 │   ├── charts/            # PriceChart, EquityChart (TradingView)
-│   ├── leagues/           # LeagueForm, JoinForm, EntryForm, Leaderboard
 │   └── app-sidebar.jsx, app-header.jsx, nav-main.jsx, nav-user.jsx, theme-switch.jsx, theme-provider.jsx
-├── hooks/                 # useAuth, useBacktest, useHistory, useLeagues, useSymbols, useProfile, use-mobile
+├── hooks/                 # useAuth, useBacktest, useHistory, useAdvisor, useSymbols, useProfile, use-mobile
 ├── schemas/               # Zod rules for forms
-└── lib/                   # apiClient.js, format.js, dates.js, applyServerErrors.js, utils.js (cn), themeContext.js
+└── lib/                   # apiClient.js, aiStream.js, format.js, dates.js, applyServerErrors.js, utils.js (cn), themeContext.js
 ```
 
 | Folder | Can use | Should not use |
@@ -79,10 +78,8 @@ front-end/src/
 | `/` | Landing page | No |
 | `/log-in`, `/sign-up` | Log in, sign up | No |
 | `/home` | Dashboard | No |
-| `/home/backtest` | DCA backtest | No |
+| `/home/backtest` | DCA backtest, with the AI advisor under the results (`#advisor`) | No (the advisor needs a login) |
 | `/home/history` | Saved backtests | Yes |
-| `/home/leagues` | Your leagues, create and join | Yes |
-| `/home/leagues/:id` | Leaderboard and your entry | Yes |
 | `/home/settings` | Name and password | Yes |
 | `/home/portfolio` | Portfolio backtest *(stretch)* | No |
 | `/404`, `*` | Not found | No |
@@ -93,14 +90,15 @@ front-end/src/
 
 | State | Example | Where |
 |---|---|---|
-| Server data | Saved backtests, leaderboard | TanStack Query |
+| Server data | Saved backtests, advisor status | TanStack Query |
+| Advisor chat | Messages of the current chat | `useState` in `AdvisorCard`, reset by each new backtest |
 | Form values | Amount, dates | React Hook Form |
 | Current user and access token | — | `AuthProvider`, in memory only |
 | Small UI state | Open menu, selected tab | `useState` |
 
 Do not copy server data into `useState`. The two copies will stop matching.
 
-**Query keys:** `['history']`, `['leagues']`, `['leaderboard', leagueId]`. After saving a backtest, invalidate `['history']`. After submitting an entry, invalidate `['leaderboard', leagueId]`. On logout, clear the whole cache so the next user does not see old data.
+**Query keys:** `['history']`, `['ai-status']`, `['symbols']`. After saving a backtest, invalidate `['history']`. Advisor answers stream with `fetch()` in `lib/aiStream.js`, not TanStack Query. On logout, clear the whole cache so the next user does not see old data.
 
 ---
 

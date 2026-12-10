@@ -34,7 +34,7 @@ export default function LoginPage() {
     <AuthShell
       icon={LogIn}
       heading="BearCharts"
-      subheading="Sign in to save your backtests and join leagues."
+      subheading="Sign in to save your backtests and ask the AI advisor."
       cardTitle="Sign in"
       cardDescription="Welcome back to BearCharts."
       footer={

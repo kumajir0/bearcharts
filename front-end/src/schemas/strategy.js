@@ -3,8 +3,7 @@ import { z } from 'zod';
 const num = (label) => z.number({ message: `Enter ${label}.` });
 const pct = num('a percentage').gt(0, 'Use a number above 0.');
 
-// Amount, frequency, and the two triggers. Shared by the backtest form and
-// league entries.
+// Amount, frequency, and the two triggers.
 export const planFields = {
   amount: num('an amount').gt(0, 'The amount must be more than $0.').max(1_000_000, 'Use $1,000,000 or less.'),
   frequency: z.enum(['daily', 'weekly', 'monthly']),

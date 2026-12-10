@@ -26,6 +26,10 @@ const env = {
   get jwtSecret() { return process.env.JWT_SECRET; },
   get jwtRefreshSecret() { return process.env.JWT_REFRESH_SECRET; },
   get coingeckoKey() { return process.env.COINGECKO_API_KEY; },
+  // Optional. Without a key the AI advisor is hidden and the rest still works.
+  get openaiKey() { return process.env.OPENAI_API_KEY || ''; },
+  get openaiBaseUrl() { return (process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, ''); },
+  get openaiModel() { return process.env.OPENAI_MODEL || 'gpt-4.1-mini'; },
   get isProduction() { return process.env.NODE_ENV === 'production'; },
 };
 

@@ -162,49 +162,6 @@ test('saved backtests are private', async () => {
   assert.equal((await request(app).delete('/api/backtest/history/not-an-id').set(auth(a.token))).status, 404);
 });
 
-test('leagues: create, join, submit, leaderboard, privacy', async () => {
-  const owner = await signUp('owner@example.com');
-  const friend = await signUp('friend@example.com');
-  const outsider = await signUp('outsider@example.com');
-
-  const created = await request(app).post('/api/leagues').set(auth(owner.token))
-    .send({ name: 'Bears', symbol: 'BTC', startDate: '2026-01-01', endDate: '2026-04-01' });
-  assert.equal(created.status, 201);
-  const { id, inviteCode } = created.body.league;
-  assert.match(inviteCode, /^[A-Z0-9]{8}$/);
-
-  const bad = await request(app).post('/api/leagues/join').set(auth(friend.token)).send({ inviteCode: 'ZZZZZZZZ' });
-  assert.equal(bad.status, 404);
-
-  for (let i = 0; i < 2; i++) {
-    const j = await request(app).post('/api/leagues/join').set(auth(friend.token)).send({ inviteCode: inviteCode.toLowerCase() });
-    assert.equal(j.status, 200);
-    assert.equal(j.body.league.memberCount, 2);
-  }
-
-  // The browser cannot choose the asset, dates, or score.
-  const e1 = await request(app).put(`/api/leagues/${id}/entry`).set(auth(owner.token))
-    .send({ amount: 100, frequency: 'monthly', roi: 1e9, symbol: 'ETH', startDate: '2026-03-01' });
-  assert.equal(e1.status, 200);
-  assert.ok(e1.body.entry.roi < 100);
-  await request(app).put(`/api/leagues/${id}/entry`).set(auth(friend.token)).send({ amount: 10, frequency: 'daily' });
-  // Replacing an entry keeps one per member.
-  await request(app).put(`/api/leagues/${id}/entry`).set(auth(friend.token)).send({ amount: 20, frequency: 'daily' });
-
-  const lbOwner = await request(app).get(`/api/leagues/${id}/leaderboard`).set(auth(owner.token));
-  const lbFriend = await request(app).get(`/api/leagues/${id}/leaderboard`).set(auth(friend.token));
-  assert.equal(lbOwner.status, 200);
-  assert.equal(lbOwner.body.entries.length, 2);
-  assert.deepEqual(lbOwner.body.entries.map((e) => e.user.id), lbFriend.body.entries.map((e) => e.user.id));
-  assert.ok(lbOwner.body.entries[0].roi >= lbOwner.body.entries[1].roi);
-  assert.equal(lbFriend.body.entries.find((e) => e.isYou).amount, 20);
-
-  assert.equal((await request(app).get(`/api/leagues/${id}/leaderboard`).set(auth(outsider.token))).status, 404);
-  assert.equal((await request(app).put(`/api/leagues/${id}/entry`).set(auth(outsider.token)).send({ amount: 1, frequency: 'daily' })).status, 404);
-  assert.equal((await request(app).get('/api/leagues').set(auth(outsider.token))).body.leagues.length, 0);
-  assert.equal((await request(app).get('/api/leagues').set(auth(friend.token))).body.leagues.length, 1);
-});
-
 test('price job: loads missing days once, skips today, never duplicates', async () => {
   const now = Date.UTC(2026, 5, 15, 12);
   const calls = [];

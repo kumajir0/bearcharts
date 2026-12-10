@@ -1,4 +1,4 @@
-import { ArrowRight, BookmarkCheck, LineChart, Settings2, Trophy } from "lucide-react";
+import { ArrowRight, BookmarkCheck, LineChart, Settings2, Sparkles } from "lucide-react";
 import { Link } from "react-router";
 import { PageHeader } from "@/components/common/PageHeader";
 import { Badge } from "@/components/ui/badge";
@@ -18,9 +18,9 @@ const quickActions = [
     usage: "Open a saved backtest to run it again, or delete the ones you no longer need.",
   },
   {
-    title: "Leagues", type: "Showdown", icon: Trophy, href: "/home/leagues", login: true,
-    description: "Compete with friends",
-    usage: "Create a league or join with an invite code. Everyone uses the same asset and dates.",
+    title: "AI Advisor", type: "Beta", icon: Sparkles, href: "/home/backtest#advisor", login: true,
+    description: "Explain a backtest",
+    usage: "Run a backtest, then ask questions about it under the results. Answers quote your numbers.",
   },
   {
     title: "Settings", icon: Settings2, href: "/home/settings", login: true,
@@ -92,17 +92,17 @@ export default function HomePage() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Strategy Showdown</CardTitle>
+            <CardTitle className="text-base">AI Advisor</CardTitle>
             <CardDescription>
-              Friends compete over the same period. Each member submits one plan, and the server scores every entry,
-              so nobody can post a made-up result.
+              Ask why a plan made or lost money, in plain English. The server runs your backtest again and the advisor
+              answers only from those numbers, so it cannot make results up. It never tells you to buy or sell.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <p className="mb-3 text-xs text-muted-foreground">
-              How to use: create a league, share its invite code, and submit your strategy.
+              How to use: run a backtest, scroll to AI Advisor under the results, and pick a question or type your own.
             </p>
-            <Button asChild variant="outline" size="sm"><Link to="/home/leagues">Open Leagues</Link></Button>
+            <Button asChild variant="outline" size="sm"><Link to="/home/backtest#advisor">Ask the advisor</Link></Button>
           </CardContent>
         </Card>
       </section>

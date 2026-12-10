@@ -30,17 +30,16 @@ back-end/
 │   ├── server.js              # Connect to MongoDB, start jobs, listen
 │   ├── app.js                 # Build the Express app (no listen, so tests can use it)
 │   ├── config/                # env.js, db.js
-│   ├── middleware/            # requireAuth.js, validate.js, errorHandler.js
+│   ├── middleware/            # requireAuth.js, validate.js, rateLimit.js, errorHandler.js
 │   ├── modules/
 │   │   ├── auth/              # auth.routes.js, auth.service.js, auth.schema.js
 │   │   ├── users/             # + user.model.js
 │   │   ├── prices/            # + price.model.js, coingecko.js
 │   │   ├── backtest/          # + engine.js, history.model.js
-│   │   ├── leagues/           # + league.model.js
-│   │   └── ai/                # Stretch
+│   │   └── ai/                # contextBuilder.js, prompt.js, openai.js (streaming)
 │   ├── jobs/updatePrices.js   # First load and daily update (`npm run seed` runs it alone)
 │   └── utils/                 # dates.js, AppError.js
-└── tests/                     # engine, dates, and API tests (`npm test`)
+└── tests/                     # engine, dates, API, and AI tests (`npm test`)
 ```
 
 Each feature folder uses the same files:
@@ -123,7 +122,6 @@ module.exports = (schema) => (req, res, next) => {
 | **User** | `firstName`, `lastName`, `email`, `passwordHash`, `googleId?`, `deletedAt?` | Unique `email` |
 | **Price** | `symbol`, `date`, `open`, `high`, `low`, `close` | Unique `symbol` + `date` |
 | **BacktestHistory** | `userId`, `name`, `config`, `summary`, `createdAt` | `userId` + `createdAt` |
-| **League** | `name`, `symbol`, `startDate`, `endDate`, `inviteCode`, `ownerId`, `memberIds`, `entries` | Unique `inviteCode` |
 
 - Store price dates as `YYYY-MM-DD` strings. They sort correctly and cannot shift with time zones.
 - Do not save full timelines. They can be recalculated from `config` and stored prices.
@@ -275,11 +273,11 @@ Check core variables when the server starts, and stop with a clear message if on
 
 ## 9. Adding a Feature
 
-Example: leagues.
+Example: portfolios *(stretch)*.
 
 1. Add the endpoints to the [API contract](developer-tasks.md#api-contract).
-2. Create `modules/leagues/` with model, schema, service, and routes files.
-3. Register it in `app.js`, above the error handler: `app.use('/api/leagues', requireAuth, leagueRoutes)`.
+2. Create `modules/portfolio/` with model, schema, service, and routes files.
+3. Register it in `app.js`, above the error handler: `app.use('/api/portfolio', portfolioRoutes)`. Add `requireAuth` for routes that need a login.
 4. Try it in Postman: a normal request, invalid input, no login, and another user's data.
 5. Update the task status.
 

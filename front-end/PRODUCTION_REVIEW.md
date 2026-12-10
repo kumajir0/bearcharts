@@ -24,7 +24,7 @@ A checklist for reviewing the project before demo day, and a guide to talking ab
 | Backend: Accounts | 9 | — | |
 | Backend: Backtest engine | 9 | — | |
 | Backend: Price data | 9 | — | |
-| Backend: Leagues | 8 | — | |
+| Backend: AI advisor | 8 | — | |
 | Backend: Tests | 7 | — | |
 | Frontend: Structure and state | 8 | — | |
 | Frontend: Charts | 9 | — | |
@@ -76,11 +76,12 @@ Found in the prototype on December 8, 2026. Rechecked on December 10, 2026.
 - [ ] Invalid input sent from Postman is rejected
 - [ ] `npm audit` was run in `front-end/` and `back-end/`, and serious issues were handled
 
-### Leagues
+### AI advisor
 
-- [ ] The server ignores an ROI sent by the browser
-- [ ] Every entry uses the league's asset and dates
-- [ ] Non-members cannot open a league
+- [ ] The server runs the backtest itself; the browser sends only the settings
+- [ ] Answers quote the same numbers as the results page
+- [ ] The app still works with no `OPENAI_API_KEY`
+- [ ] Model output is never rendered as HTML
 
 ### Frontend
 
@@ -106,9 +107,8 @@ Found in the prototype on December 8, 2026. Rechecked on December 10, 2026.
 | **Engine** | Pure functions, precise math, date handling, testing | "How do you know your results are correct?" |
 | **Price data** | Working with rate limits, safe repeat runs, unreliable services | "What happens if an API you depend on goes down?" |
 | **Accounts** | Hashing, tokens, cookies, checking who owns what | "Walk me through your login flow." |
-| **Leagues** | Never trusting data from the browser | "How do you stop someone from cheating?" |
 | **Frontend** | Server state vs. UI state, using a non-React library | "How do you manage state in React?" |
-| **AI advisor** | Context, streaming, human approval | "How do you keep an AI answer tied to real data?" |
+| **AI advisor** | Context, streaming, never trusting data from the browser | "How do you keep an AI answer tied to real data?" |
 
 ### Telling the story
 

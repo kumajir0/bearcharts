@@ -30,7 +30,7 @@ const OFFLINE = {
   message: 'Cannot reach the BearCharts server. Make sure it is running, then try again.',
 };
 
-async function send(path, { method = 'GET', body, auth = true } = {}) {
+async function send(path, { method = 'GET', body, auth = true, signal } = {}) {
   const headers = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (auth && accessToken) headers.Authorization = `Bearer ${accessToken}`;
@@ -40,8 +40,10 @@ async function send(path, { method = 'GET', body, auth = true } = {}) {
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
       credentials: 'include',
+      signal,
     });
-  } catch {
+  } catch (err) {
+    if (err.name === 'AbortError') throw err;
     throw new ApiError(0, OFFLINE);
   }
 }
@@ -73,7 +75,9 @@ export function refreshSession() {
   return refreshing;
 }
 
-export async function api(path, options = {}) {
+// Sends a request and refreshes the session once after a 401. Returns the
+// raw Response, for streams; api() below parses JSON.
+export async function apiRaw(path, options = {}) {
   let res = await send(path, options);
   if (res.status === 401 && options.auth !== false && accessToken) {
     try {
@@ -85,5 +89,15 @@ export async function api(path, options = {}) {
     }
     res = await send(path, options);
   }
-  return parse(res);
+  return res;
 }
+
+export async function api(path, options = {}) {
+  return parse(await apiRaw(path, options));
+}
+
+// Throws an ApiError for an error response, like api() does.
+export const throwIfError = async (res) => {
+  if (!res.ok) await parse(res);
+  return res;
+};

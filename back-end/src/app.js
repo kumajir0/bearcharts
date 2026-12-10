@@ -24,7 +24,7 @@ function createApp() {
   app.use('/api/users', requireAuth, require('./modules/users/users.routes'));
   app.use('/api/prices', require('./modules/prices/prices.routes'));
   app.use('/api/backtest', require('./modules/backtest/backtest.routes'));
-  app.use('/api/leagues', requireAuth, require('./modules/leagues/league.routes'));
+  app.use('/api/ai', require('./modules/ai/ai.routes'));
 
   app.use('/api', () => {
     throw new AppError(404, 'NOT_FOUND', 'There is no such API endpoint.');
