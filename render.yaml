@@ -1,0 +1,27 @@
+# Render Blueprint for the BearCharts API.
+# In Render: New > Blueprint > pick this repo. Render asks for the values
+# marked `sync: false`. The two JWT secrets are generated for you.
+services:
+  - type: web
+    name: bearcharts-api
+    runtime: node
+    plan: free
+    rootDir: back-end
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false # MongoDB Atlas connection string
+      - key: COINGECKO_API_KEY
+        sync: false # CoinGecko Demo key
+      - key: OPENAI_API_KEY
+        sync: false # Optional: turns on the AI advisor
+      - key: CLIENT_URL
+        sync: false # The Vercel site, e.g. https://bearcharts.vercel.app
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
