@@ -5,7 +5,7 @@
 > [!IMPORTANT]
 > BearCharts is an educational project, not financial advice. Backtests show hypothetical results from historical data; past performance does not predict future results.
 
-> [!NOTE]
+> [!NOTE] 
 > **Project status (December 10, 2026):** Core levels run locally, including accounts, DCA backtests, charts, take-profit/stop-loss, saved backtests, and the AI advisor using MongoDB price data. Deployment steps are in [the deployment guide](doc/deployment.md). MCP advisor tools and other stretch features are still in progress; see [task status](doc/developer-tasks.md#status).
 >
 > **Quick start** · Node.js 22.12+ · Docker optional
