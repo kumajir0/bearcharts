@@ -8,9 +8,9 @@
 >
 > **In the repo so far:** a first prototype from day one, with basic BTC and ETH backtests and charts (React, Express, CoinGecko API).
 >
-> **Run the prototype** (Node.js 22.12+, with `COINGECKO_API_KEY` set in `server/.env`):
-> - Server: `cd server && npm install && node --env-file=.env index.js`
-> - Client, in a second terminal: `cd client && npm install && npm run dev`, then open http://localhost:5173
+> **Run the prototype** (Node.js 22.12+, with `COINGECKO_API_KEY` set in `back-end/.env`):
+> - Server: `cd back-end && npm install && node --env-file=.env index.js`
+> - Client, in a second terminal: `cd front-end && npm install && npm run dev`, then open http://localhost:5173
 
 ---
 
@@ -178,7 +178,7 @@ The target layout. The prototype will be moved into it.
 
 ```
 bearcharts/
-├── client/                       # React app
+├── front-end/                    # React app
 │   ├── docs/
 │   │   └── FRONTEND_ARCHITECTURE.md
 │   ├── PRODUCTION_REVIEW.md
@@ -190,7 +190,7 @@ bearcharts/
 │       ├── schemas/              # Zod form rules
 │       └── router.jsx
 │
-├── server/                       # Express API
+├── back-end/                     # Express API
 │   ├── src/
 │   │   ├── config/               # Environment and database
 │   │   ├── middleware/           # requireAuth, validate, errorHandler
@@ -225,14 +225,14 @@ To run what is in the repo today, use the prototype steps at the top of this pag
 ### 1. Start the Database
 
 ```bash
-cd server
+cd back-end
 docker compose up -d
 ```
 
 ### 2. Start the Backend
 
 ```bash
-cd server
+cd back-end
 cp .env.example .env        # Fill in your values
 npm install
 npm run seed                # Load one year of prices
@@ -244,7 +244,7 @@ npm run dev                 # Runs on http://localhost:3001
 In a separate terminal:
 
 ```bash
-cd client
+cd front-end
 npm install
 npm run dev                 # Runs on http://localhost:5173
 ```
@@ -372,14 +372,14 @@ React 19 · Node.js · Express 5 · MongoDB · TradingView Lightweight Charts
 | [`doc/back-end-guide.md`](doc/back-end-guide.md) | Express structure, price data, backtest engine, and authentication |
 | [`doc/knowledge-tech-stack.md`](doc/knowledge-tech-stack.md) | Beginner's guide to every tool, with links |
 | [`doc/level-4-ai-mcp-implementation-guide.md`](doc/level-4-ai-mcp-implementation-guide.md) | Step-by-step guide to the AI advisor and MCP |
-| [`client/PRODUCTION_REVIEW.md`](client/PRODUCTION_REVIEW.md) | Review checklist, known issues, and interview prep |
-| [`client/docs/FRONTEND_ARCHITECTURE.md`](client/docs/FRONTEND_ARCHITECTURE.md) | Frontend structure and patterns |
+| [`front-end/PRODUCTION_REVIEW.md`](front-end/PRODUCTION_REVIEW.md) | Review checklist, known issues, and interview prep |
+| [`front-end/docs/FRONTEND_ARCHITECTURE.md`](front-end/docs/FRONTEND_ARCHITECTURE.md) | Frontend structure and patterns |
 
 ---
 
 ## Project Score (Targets)
 
-Nothing has been scored yet. These are the targets for our [production review](client/PRODUCTION_REVIEW.md).
+Nothing has been scored yet. These are the targets for our [production review](front-end/PRODUCTION_REVIEW.md).
 
 | Module | Target | What It Takes |
 |---|---|---|

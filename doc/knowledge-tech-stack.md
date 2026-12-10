@@ -219,7 +219,7 @@ The [AI and MCP guide](level-4-ai-mcp-implementation-guide.md) explains how they
 | **Git and GitHub** | Version control and code review. See [Team Workflow](developer-tasks.md#team-workflow) | [Git book](https://git-scm.com/book/en/v2) |
 | **Docker Compose** | Starts MongoDB with one command. A free Atlas database works too | [Docker Compose](https://docs.docker.com/compose/) |
 | **Postman** | Tests the API without the frontend | [Postman docs](https://learning.postman.com/) |
-| **ESLint** | Finds common mistakes: `npm run lint` in `client/` | [ESLint](https://eslint.org/docs/latest/) |
+| **ESLint** | Finds common mistakes: `npm run lint` in `front-end/` | [ESLint](https://eslint.org/docs/latest/) |
 | **Node test runner** | Runs engine tests: `node --test` | [Node.js test runner](https://nodejs.org/api/test.html) |
 | **Swagger** *(stretch)* | A web page that documents the API | [OpenAPI](https://swagger.io/docs/specification/v3_0/about/) |
 

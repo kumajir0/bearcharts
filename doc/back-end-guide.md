@@ -1,6 +1,6 @@
 # BearCharts — Back-End Guide (Express)
 
-How the code in `server/` should be organized, and how to add to it. Tasks and API shapes are in [developer-tasks.md](developer-tasks.md).
+How the code in `back-end/` should be organized, and how to add to it. Tasks and API shapes are in [developer-tasks.md](developer-tasks.md).
 
 > This is the target structure. The prototype has everything in four files; INFRA-3 moves it into this layout.
 
@@ -21,7 +21,7 @@ In development, Vite forwards `/api` from the client to the server. The browser 
 ## 2. Project Structure
 
 ```
-server/
+back-end/
 ├── .env.example               # Every variable, with no real values
 ├── docker-compose.yml         # MongoDB (Redis optional)
 ├── package.json
@@ -208,7 +208,7 @@ Also test:
 - An empty price list
 
 ```bash
-cd server
+cd back-end
 node --test
 ```
 

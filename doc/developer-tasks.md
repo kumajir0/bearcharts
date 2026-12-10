@@ -36,7 +36,7 @@ As of December 8, 2026.
 | 4 — AI advisor | Stretch | To do |
 | 5 — Strategy Showdown | Core | To do |
 
-The prototype in `client/` and `server/` runs BTC and ETH backtests with triggers and draws both charts. It has no database, accounts, or automated tests, and its API differs from the [contract](#api-contract) below.
+The prototype in `front-end/` and `back-end/` runs BTC and ETH backtests with triggers and draws both charts. It has no database, accounts, or automated tests, and its API differs from the [contract](#api-contract) below.
 
 ---
 
@@ -56,10 +56,10 @@ The prototype in `client/` and `server/` runs BTC and ETH backtests with trigger
 
 | ID | Task | Size | Needs | Owner | Status |
 |---|---|---|---|---|---|
-| INFRA-1 | **Clean up the repo.** Add a root `.gitignore` for `.env` and `node_modules`, stop tracking both, replace the CoinGecko key that was committed, and add `server/.env.example`. | S | — | B | To do |
+| INFRA-1 | **Clean up the repo.** Add a root `.gitignore` for `.env` and `node_modules`, stop tracking both, replace the CoinGecko key that was committed, and add `back-end/.env.example`. | S | — | B | To do |
 | INFRA-2 | **Docker Compose** for local MongoDB, with Redis as an optional service. | S | — | B | To do |
 | INFRA-3 | **Server structure.** Move the prototype into the folders in the [back-end guide](back-end-guide.md#2-project-structure), and add the database connection, error handler, and `GET /api/health`. | M | INFRA-1 | A | To do |
-| INFRA-4 | **Client structure.** Add React Router, TanStack Query, Tailwind, and the `/api` proxy from [FRONTEND_ARCHITECTURE.md](../client/docs/FRONTEND_ARCHITECTURE.md). | M | INFRA-1 | C | To do |
+| INFRA-4 | **Client structure.** Add React Router, TanStack Query, Tailwind, and the `/api` proxy from [FRONTEND_ARCHITECTURE.md](../front-end/docs/FRONTEND_ARCHITECTURE.md). | M | INFRA-1 | C | To do |
 | INFRA-5 | **Deploy** the client to Vercel, the server to Render, and the database to MongoDB Atlas. | M | Core levels | D | To do |
 | INFRA-6 | **Swagger page** at `/api/docs`. *(Stretch)* | S | INFRA-3 | D | To do |
 
