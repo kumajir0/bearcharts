@@ -8,4 +8,8 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    // The browser sees one site, so the login cookie works without extra setup.
+    proxy: { '/api': 'http://localhost:3001' },
+  },
 })

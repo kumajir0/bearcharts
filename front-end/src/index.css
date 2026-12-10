@@ -1,18 +1,21 @@
+/* BearCharts: a simple centered page, dark when the system is dark. */
 :root {
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
   --border: #e5e4e7;
   --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --input-bg: #fff;
+  --input-border: #8f8f9d;
+  --button-bg: #e9e9ed;
+  --button-hover: #d0d0d7;
+  --button-text: #08060d;
+  --link: #6d28d9;
+  --error: #c62828;
+  --success: #2e7d32;
+  --you-bg: rgba(33, 150, 243, 0.12);
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
@@ -37,16 +40,14 @@
     --bg: #16171d;
     --border: #2e303a;
     --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+    --input-bg: #3b3b3b;
+    --input-border: #858585;
+    --button-bg: #6b6b6b;
+    --button-hover: #7d7d7d;
+    --button-text: #fff;
+    --link: #c084fc;
+    --error: #f87171;
+    --success: #4ade80;
   }
 }
 
@@ -66,9 +67,13 @@ body {
   box-sizing: border-box;
 }
 
+main {
+  flex: 1;
+}
+
 h1,
 h2 {
-  font-family: var(--heading);
+  font-family: var(--sans);
   font-weight: 500;
   color: var(--text-h);
 }
@@ -76,36 +81,250 @@ h2 {
 h1 {
   font-size: 56px;
   letter-spacing: -1.68px;
-  margin: 32px 0;
+  margin: 24px 0 20px;
   @media (max-width: 1024px) {
     font-size: 36px;
-    margin: 20px 0;
+    margin: 16px 0;
   }
 }
+
 h2 {
   font-size: 24px;
   line-height: 118%;
   letter-spacing: -0.24px;
-  margin: 0 0 8px;
+  margin: 32px 0 12px;
   @media (max-width: 1024px) {
     font-size: 20px;
   }
 }
+
 p {
-  margin: 0;
+  margin: 8px 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+a {
+  color: var(--link);
+}
+
+.title-link {
+  color: inherit;
+  text-decoration: none;
 }
 
 code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
+  font-family: var(--mono);
+  font-size: 0.95em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: var(--text-h);
   background: var(--code-bg);
+  letter-spacing: 2px;
+}
+
+/* Navigation */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  align-items: center;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+}
+.nav a {
+  color: var(--text);
+  text-decoration: none;
+}
+.nav a:hover,
+.nav a.active {
+  color: var(--text-h);
+}
+.nav a.active {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.nav-spacer {
+  flex: 1;
+}
+
+/* Forms: "Label [input]" rows, centered */
+.field {
+  margin: 6px 0;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  color: var(--text-h);
+}
+
+input:not([type='checkbox']),
+select {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+input[type='number'],
+input:not([type]),
+input[type='email'],
+input[type='password'] {
+  width: 280px;
+  max-width: 70vw;
+  box-sizing: border-box;
+}
+
+input.small {
+  width: 72px;
+}
+
+input.code {
+  width: 160px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+input[aria-invalid='true'],
+select[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+button {
+  background: var(--button-bg);
+  color: var(--button-text);
+  border: none;
+  border-radius: 4px;
+  padding: 2px 16px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: var(--button-hover);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+form > button[type='submit'] {
+  margin-top: 4px;
+}
+
+.link-button {
+  background: none;
+  padding: 0;
+  color: var(--text);
+  font-size: inherit;
+}
+.link-button:hover:not(:disabled) {
+  background: none;
+  color: var(--text-h);
+}
+
+.field-error {
+  color: var(--error);
+  font-size: 15px;
+}
+.hint {
+  font-size: 14px;
+}
+.success {
+  color: var(--success);
+}
+.muted {
+  color: var(--text);
+}
+.empty {
+  margin: 32px 0;
+}
+
+.error-box {
+  margin: 16px auto;
+  max-width: 600px;
+  color: var(--error);
+}
+
+/* Results */
+.chart {
+  margin-top: 12px;
+  width: 100%;
+}
+
+.stats {
+  margin: 16px 0;
+  line-height: 1.9;
+  font-size: 20px;
+}
+
+.compare {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.compare > * {
+  flex: 1 1 320px;
+}
+
+.save-form {
+  margin: 24px 0 8px;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 16px;
+}
+table {
+  border-collapse: collapse;
+  margin: 0 auto;
+  font-size: 16px;
+}
+th,
+td {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+th {
+  color: var(--text-h);
+  font-weight: 500;
+}
+tr.you {
+  background: var(--you-bg);
+}
+td.actions {
+  white-space: nowrap;
+}
+
+.league-list {
+  list-style: none;
+  padding: 0;
+}
+.league-list li {
+  margin: 6px 0;
+}
+
+.footer {
+  margin-top: 48px;
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
