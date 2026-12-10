@@ -80,11 +80,6 @@ BearCharts lets them try a plan on past prices first, with no money at risk. For
 - Ask questions about a backtest and get plain-English answers, streamed live
 - Let the advisor look up extra data with MCP tools, only after you approve each request
 
-### Level 5 — Strategy Showdown
-- Start a league and share its invite code
-- Everyone competes on the same asset and dates
-- Leaderboard ranked by ROI, calculated on the server
-
 ---
 
 ## Tech Stack
