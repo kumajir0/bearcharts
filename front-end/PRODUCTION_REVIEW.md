@@ -36,18 +36,18 @@ A checklist for reviewing the project before demo day, and a guide to talking ab
 
 ## 3. Known Issues
 
-Found in the prototype on December 8, 2026.
+Found in the prototype on December 8, 2026. Rechecked on December 10, 2026.
 
-| Issue | Why it matters | Task |
-|---|---|---|
-| `back-end/.env` with a CoinGecko key is in Git | Anyone with repo access can use the key | INFRA-1 |
-| `back-end/node_modules` is in Git | Hundreds of extra files in the repo | INFRA-1 |
-| No automated tests | A wrong result could go unnoticed | L1-BE-3, L3-BE-2 |
-| Candles are built from one price per day | Highs and lows are missing | L1-BE-1 |
-| Max drawdown includes deposits | Losses look smaller than they are | L1-BE-3 |
-| "Monthly" means every 30 days | Dates drift from the real plan | L1-BE-3 |
-| The client calls `http://localhost:3001` directly | It will not work once deployed | INFRA-4 |
-| If the server is down, the page shows no error | The user does not know what happened | L1-FE-1 |
+| Issue | Why it matters | Task | Status |
+|---|---|---|---|
+| `back-end/.env` with a CoinGecko key is in Git | Anyone with repo access can use the key | INFRA-1 | Open: no longer tracked, but still in Git history. Replace the key |
+| `back-end/node_modules` is in Git | Hundreds of extra files in the repo | INFRA-1 | Fixed |
+| No automated tests | A wrong result could go unnoticed | L1-BE-3, L3-BE-2 | Fixed |
+| Candles are built from one price per day | Highs and lows are missing | L1-BE-1 | Fixed |
+| Max drawdown includes deposits | Losses look smaller than they are | L1-BE-3 | Fixed |
+| "Monthly" means every 30 days | Dates drift from the real plan | L1-BE-3 | Fixed |
+| The client calls `http://localhost:3001` directly | It will not work once deployed | INFRA-4 | Fixed |
+| If the server is down, the page shows no error | The user does not know what happened | L1-FE-1 | Fixed |
 
 ---
 

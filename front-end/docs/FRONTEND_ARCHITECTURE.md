@@ -2,7 +2,7 @@
 
 How the code in `front-end/` should be organized. Tasks are in [developer-tasks.md](../../doc/developer-tasks.md).
 
-> This is the target structure. In the prototype, the form, saved strategies, and results are all in `App.jsx`; INFRA-4 and the `FE` tasks split it up.
+> This is the current structure.
 
 ---
 
@@ -15,11 +15,15 @@ How the code in `front-end/` should be organized. Tasks are in [developer-tasks.
 | Pages | React Router |
 | Server data | TanStack Query |
 | Forms | React Hook Form + Zod |
-| Styling | Tailwind CSS + shadcn/ui |
+| Styling | Plain CSS in `src/index.css` (see below) |
 | Price and equity charts | TradingView Lightweight Charts |
 | Pie chart *(stretch)* | Chart.js |
 
 ---
+
+## Design
+
+The look is deliberately simple: a centered page, a large "BearCharts" title, one "Label [input]" row per field, white TradingView charts with blue buy arrows, and the stats as a centered list. It follows the system theme (dark or light). We chose plain CSS over Tailwind and shadcn/ui to keep this look and the small number of styles in one file, `src/index.css`.
 
 ## 2. Principles
 
@@ -39,15 +43,14 @@ front-end/src/
 ├── router.jsx             # URL → page
 ├── pages/                 # One per route
 ├── components/
-│   ├── ui/                # shadcn/ui components
-│   ├── common/            # Layout, ProtectedRoute, ErrorMessage, EmptyState
-│   ├── backtest/          # StrategyForm, TriggerFields, StatCards, TradeTable
+│   ├── common/            # Layout, AuthProvider, ProtectedRoute, Field, ErrorMessage, EmptyState
+│   ├── backtest/          # StrategyForm, PlanFields, TriggerFields, StatList, Results, TradeTable, SaveBacktest
 │   ├── charts/            # PriceChart, EquityChart
 │   ├── leagues/           # LeagueForm, JoinForm, Leaderboard
 │   └── ai/                # ChatPanel (stretch)
-├── hooks/                 # useAuth, useBacktest, useHistory, useLeagues
+├── hooks/                 # useAuth, useBacktest, useHistory, useLeagues, useSymbols, useProfile
 ├── schemas/               # Zod rules for forms
-└── lib/                   # apiClient.js, format.js
+└── lib/                   # apiClient.js, format.js, dates.js, applyServerErrors.js
 ```
 
 | Folder | Can use | Should not use |

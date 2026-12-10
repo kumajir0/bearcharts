@@ -4,13 +4,12 @@
 
 ---
 
-> **Project status: just started (December 8, 2026).** This README is our plan for BearCharts. The features, full setup steps, CV notes, and scores below describe the goal, not finished work. Features marked *(stretch)* come after the core works.
+> **Project status (December 10, 2026): all core levels work locally.** Accounts, DCA backtests with charts, take-profit and stop-loss, saved backtests, and Strategy Showdown leagues all run from our own MongoDB price data. Not done yet: deployment and the *(stretch)* features. Task status is in [developer-tasks.md](doc/developer-tasks.md#status).
 >
-> **In the repo so far:** a first prototype from day one, with basic BTC and ETH backtests and charts (React, Express, CoinGecko API).
->
-> **Run the prototype** (Node.js 22.12+, with `COINGECKO_API_KEY` set in `back-end/.env`):
-> - Server: `cd back-end && npm install && node --env-file=.env index.js`
-> - Client, in a second terminal: `cd front-end && npm install && npm run dev`, then open http://localhost:5173
+> **Run it** (Node.js 22.12+; Docker is optional):
+> 1. `cd back-end && cp .env.example .env`, then fill in `COINGECKO_API_KEY` and the two JWT secrets
+> 2. `npm install && npm run dev`. The first start loads a year of BTC and ETH prices, which takes about a minute
+> 3. In a second terminal: `cd front-end && npm install && npm run dev`, then open http://localhost:5173
 
 ---
 
@@ -102,8 +101,7 @@ BearCharts lets them try a plan on past prices first, with no money at risk. For
 | **TanStack Query** | — | Server state management & caching |
 | **React Hook Form** | — | Form state management |
 | **Zod** | — | Form validation |
-| **TailwindCSS** | — | Utility-first styling |
-| **shadcn/ui** | — | Component library |
+| **Plain CSS** | — | Styling (`src/index.css`), with dark and light themes |
 | **Chart.js** *(stretch)* | — | Allocation pie chart |
 
 ### Backend
@@ -118,6 +116,7 @@ BearCharts lets them try a plan on past prices first, with no money at risk. For
 | **Zod** | — | Request validation |
 | **BigNumber.js** | — | Decimal arithmetic for financial calculations |
 | **Docker Compose** | — | Local MongoDB (Redis optional) |
+| **mongodb-memory-server** | — | Local MongoDB without Docker, and test databases |
 | **Redis** *(optional)* | — | AI rate limiting |
 | **Swagger/OpenAPI** *(stretch)* | — | API documentation |
 | **OpenAI SDK** *(stretch)* | — | AI advisor with streaming |
@@ -174,7 +173,7 @@ Versions are listed for packages already in the repo.
 
 ## Project Structure
 
-The target layout. The prototype will be moved into it.
+The current layout.
 
 ```
 bearcharts/
@@ -196,6 +195,7 @@ bearcharts/
 │   │   ├── middleware/           # requireAuth, validate, errorHandler
 │   │   ├── modules/              # auth, users, prices, backtest, leagues, ai
 │   │   ├── jobs/                 # Daily price update
+│   │   ├── utils/                # dates, AppError
 │   │   ├── app.js
 │   │   └── server.js
 │   ├── tests/                    # Backtest engine tests
@@ -214,7 +214,7 @@ bearcharts/
 
 ## Getting Started
 
-To run what is in the repo today, use the prototype steps at the top of this page. The steps below are for the full version, once the setup tasks are done.
+These are the full steps. The short version is at the top of this page.
 
 ### Prerequisites
 
@@ -224,10 +224,16 @@ To run what is in the repo today, use the prototype steps at the top of this pag
 
 ### 1. Start the Database
 
+With Docker:
+
 ```bash
 cd back-end
 docker compose up -d
 ```
+
+Then set `MONGODB_URI=mongodb://localhost:27017/bearcharts` in `back-end/.env`.
+
+Without Docker, keep `MONGODB_URI=memory` from `.env.example`. The server then starts a local MongoDB by itself and keeps its data in `back-end/.data/`. Use this only for development.
 
 ### 2. Start the Backend
 
@@ -235,8 +241,8 @@ docker compose up -d
 cd back-end
 cp .env.example .env        # Fill in your values
 npm install
-npm run seed                # Load one year of prices
-npm run dev                 # Runs on http://localhost:3001
+npm run dev                 # Runs on http://localhost:3001 and loads missing prices
+npm test                    # Engine and API tests
 ```
 
 ### 3. Start the Frontend
@@ -253,7 +259,7 @@ npm run dev                 # Runs on http://localhost:5173
 
 | Variable | Required | Description |
 |---|---|---|
-| `MONGODB_URI` | Yes | MongoDB connection string |
+| `MONGODB_URI` | Yes | MongoDB connection string, or `memory` for a local development database |
 | `JWT_SECRET` | Yes | Long random string that signs access tokens |
 | `JWT_REFRESH_SECRET` | Yes | A different secret for refresh tokens |
 | `COINGECKO_API_KEY` | Yes | CoinGecko Demo key |

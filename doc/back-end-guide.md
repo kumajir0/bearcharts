@@ -2,7 +2,7 @@
 
 How the code in `back-end/` should be organized, and how to add to it. Tasks and API shapes are in [developer-tasks.md](developer-tasks.md).
 
-> This is the target structure. The prototype has everything in four files; INFRA-3 moves it into this layout.
+> This is the current structure.
 
 ---
 
@@ -24,6 +24,7 @@ In development, Vite forwards `/api` from the client to the server. The browser 
 back-end/
 ├── .env.example               # Every variable, with no real values
 ├── docker-compose.yml         # MongoDB (Redis optional)
+├── .data/                     # Local database when MONGODB_URI=memory (not in Git)
 ├── package.json
 ├── src/
 │   ├── server.js              # Connect to MongoDB, start jobs, listen
@@ -37,9 +38,9 @@ back-end/
 │   │   ├── backtest/          # + engine.js, history.model.js
 │   │   ├── leagues/           # + league.model.js
 │   │   └── ai/                # Stretch
-│   ├── jobs/updatePrices.js   # First load and daily update
+│   ├── jobs/updatePrices.js   # First load and daily update (`npm run seed` runs it alone)
 │   └── utils/                 # dates.js, AppError.js
-└── tests/engine.test.js
+└── tests/                     # engine, dates, and API tests (`npm test`)
 ```
 
 Each feature folder uses the same files:
@@ -209,8 +210,10 @@ Also test:
 
 ```bash
 cd back-end
-node --test
+npm test
 ```
+
+The API tests start a throwaway MongoDB, so they need no setup.
 
 ---
 
@@ -252,7 +255,7 @@ Logging out clears the cookie, but a copied refresh token would still work until
 |---|---|---|
 | `PORT` | Optional | `3001` |
 | `CLIENT_URL` | Google login redirects | `http://localhost:5173` |
-| `MONGODB_URI` | Core | `mongodb://localhost:27017/bearcharts` |
+| `MONGODB_URI` | Core | `mongodb://localhost:27017/bearcharts`, or `memory` for a local development database without Docker |
 | `JWT_SECRET`, `JWT_REFRESH_SECRET` | Core | Two different long random strings |
 | `COINGECKO_API_KEY` | Core | Free Demo key |
 | `MASSIVE_API_KEY` | Stocks *(stretch)* | — |

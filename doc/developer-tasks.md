@@ -24,19 +24,19 @@ Work for the team, split into tasks that one person can own. Feature description
 
 ## Status
 
-As of December 8, 2026.
+As of December 10, 2026.
 
 | Level | Priority | Status |
 |---|---|---|
-| Setup | Core | To do |
-| 0 — Accounts | Core | To do |
-| 1 — DCA backtest | Core | Prototype |
+| Setup | Core | Done, except deployment and Swagger |
+| 0 — Accounts | Core | Done (Google login, audit log, and soft delete not started) |
+| 1 — DCA backtest | Core | Done |
 | 2 — Portfolio | Stretch | To do |
-| 3 — Triggers | Core | Prototype |
+| 3 — Triggers | Core | Done (portfolio triggers need Level 2) |
 | 4 — AI advisor | Stretch | To do |
-| 5 — Strategy Showdown | Core | To do |
+| 5 — Strategy Showdown | Core | Done |
 
-The prototype in `front-end/` and `back-end/` runs BTC and ETH backtests with triggers and draws both charts. It has no database, accounts, or automated tests, and its API differs from the [contract](#api-contract) below.
+All core levels work from our own database and follow the [API contract](#api-contract). `npm test` in `back-end/` runs the engine and API tests. Not done yet: deployment (INFRA-5 needs the team's Vercel, Render, and Atlas accounts), the stretch tasks, and replacing the CoinGecko key that was committed.
 
 ---
 
@@ -56,11 +56,11 @@ The prototype in `front-end/` and `back-end/` runs BTC and ETH backtests with tr
 
 | ID | Task | Size | Needs | Owner | Status |
 |---|---|---|---|---|---|
-| INFRA-1 | **Clean up the repo.** Add a root `.gitignore` for `.env` and `node_modules`, stop tracking both, replace the CoinGecko key that was committed, and add `back-end/.env.example`. | S | — | B | To do |
-| INFRA-2 | **Docker Compose** for local MongoDB, with Redis as an optional service. | S | — | B | To do |
-| INFRA-3 | **Server structure.** Move the prototype into the folders in the [back-end guide](back-end-guide.md#2-project-structure), and add the database connection, error handler, and `GET /api/health`. | M | INFRA-1 | A | To do |
-| INFRA-4 | **Client structure.** Add React Router, TanStack Query, Tailwind, and the `/api` proxy from [FRONTEND_ARCHITECTURE.md](../front-end/docs/FRONTEND_ARCHITECTURE.md). | M | INFRA-1 | C | To do |
-| INFRA-5 | **Deploy** the client to Vercel, the server to Render, and the database to MongoDB Atlas. | M | Core levels | D | To do |
+| INFRA-1 | **Clean up the repo.** Add a root `.gitignore` for `.env` and `node_modules`, stop tracking both, replace the CoinGecko key that was committed, and add `back-end/.env.example`. | S | — | B | Done, except replacing the key |
+| INFRA-2 | **Docker Compose** for local MongoDB, with Redis as an optional service. | S | — | B | Done |
+| INFRA-3 | **Server structure.** Move the prototype into the folders in the [back-end guide](back-end-guide.md#2-project-structure), and add the database connection, error handler, and `GET /api/health`. | M | INFRA-1 | A | Done |
+| INFRA-4 | **Client structure.** Add React Router, TanStack Query, Tailwind, and the `/api` proxy from [FRONTEND_ARCHITECTURE.md](../front-end/docs/FRONTEND_ARCHITECTURE.md). | M | INFRA-1 | C | Done, with plain CSS instead of Tailwind |
+| INFRA-5 | **Deploy** the client to Vercel, the server to Render, and the database to MongoDB Atlas. | M | Core levels | D | Ready: `vercel.json` added |
 | INFRA-6 | **Swagger page** at `/api/docs`. *(Stretch)* | S | INFRA-3 | D | To do |
 
 **Done when:** a teammate can clone the repo and run the app by following the README, and `git ls-files` shows no `.env` or `node_modules`.
@@ -71,18 +71,18 @@ The prototype in `front-end/` and `back-end/` runs BTC and ETH backtests with tr
 
 | ID | Task | Size | Needs | Owner | Status |
 |---|---|---|---|---|---|
-| L0-BE-1 | **User model:** `firstName`, `lastName`, `email` (unique, lowercase), `passwordHash`, and timestamps. Hide `passwordHash` from queries by default. | S | INFRA-3 | D | To do |
-| L0-BE-2 | **Register and login.** Hash with bcrypt. Return 409 for an email already in use, and the same 401 message for a wrong email or wrong password. | M | L0-BE-1 | D | To do |
-| L0-BE-3 | **Tokens.** 15-minute access token in the response body, and a 7-day refresh token in an HttpOnly cookie. Use a different secret for each. | M | L0-BE-2 | D | To do |
-| L0-BE-4 | **`requireAuth` middleware.** Check the access token and set `req.userId`, or return 401. | S | L0-BE-3 | D | To do |
-| L0-BE-5 | **Refresh and logout** endpoints. | S | L0-BE-3 | D | To do |
-| L0-BE-6 | **`GET` and `PATCH /api/users/me`.** Changing the password requires the current one. | M | L0-BE-4 | D | To do |
+| L0-BE-1 | **User model:** `firstName`, `lastName`, `email` (unique, lowercase), `passwordHash`, and timestamps. Hide `passwordHash` from queries by default. | S | INFRA-3 | D | Done |
+| L0-BE-2 | **Register and login.** Hash with bcrypt. Return 409 for an email already in use, and the same 401 message for a wrong email or wrong password. | M | L0-BE-1 | D | Done |
+| L0-BE-3 | **Tokens.** 15-minute access token in the response body, and a 7-day refresh token in an HttpOnly cookie. Use a different secret for each. | M | L0-BE-2 | D | Done |
+| L0-BE-4 | **`requireAuth` middleware.** Check the access token and set `req.userId`, or return 401. | S | L0-BE-3 | D | Done |
+| L0-BE-5 | **Refresh and logout** endpoints. | S | L0-BE-3 | D | Done |
+| L0-BE-6 | **`GET` and `PATCH /api/users/me`.** Changing the password requires the current one. | M | L0-BE-4 | D | Done |
 | L0-BE-7 | **Google login.** *(Stretch)* Steps are in the [back-end guide](back-end-guide.md#7-authentication). | L | L0-BE-3 | D | To do |
 | L0-BE-8 | **Audit log and soft delete.** *(Stretch)* A failed audit write must not fail the request. | M | L0-BE-6 | D | To do |
-| L0-FE-1 | **Sign-up and login pages** with field errors. | M | INFRA-4 | C | To do |
-| L0-FE-2 | **`useAuth` hook.** Restore the session on page load, and refresh once after a 401. | M | L0-BE-5, L0-FE-1 | D | To do |
-| L0-FE-3 | **`ProtectedRoute`.** Send visitors to login, then back to the page they wanted. | S | L0-FE-2 | D | To do |
-| L0-FE-4 | **Settings page** for name and password. | S | L0-BE-6, L0-FE-3 | C | To do |
+| L0-FE-1 | **Sign-up and login pages** with field errors. | M | INFRA-4 | C | Done |
+| L0-FE-2 | **`useAuth` hook.** Restore the session on page load, and refresh once after a 401. | M | L0-BE-5, L0-FE-1 | D | Done |
+| L0-FE-3 | **`ProtectedRoute`.** Send visitors to login, then back to the page they wanted. | S | L0-FE-2 | D | Done |
+| L0-FE-4 | **Settings page** for name and password. | S | L0-BE-6, L0-FE-3 | C | Done |
 
 **Done when:** sign up, page refresh, profile update, and logout all work in the browser, and one user cannot read another user's data.
 
@@ -92,16 +92,16 @@ The prototype in `front-end/` and `back-end/` runs BTC and ETH backtests with tr
 
 | ID | Task | Size | Needs | Owner | Status |
 |---|---|---|---|---|---|
-| L1-BE-1 | **Price model and first load.** Store one year of daily BTC candles, built from hourly CoinGecko prices. Unique on `symbol` + `date`. Running the script twice must not create duplicates. | L | INFRA-2, INFRA-3 | B | To do |
-| L1-BE-2 | **Daily price update.** Add missing days once a day and when the server starts. Skip today, because its candle is not finished. | M | L1-BE-1 | B | To do |
-| L1-BE-3 | **Backtest engine** that follows the [simulation rules](requirements.md#6-simulation-rules). A pure function with unit tests, including the [worked example](back-end-guide.md#worked-example). | L | — | A | Prototype |
-| L1-BE-4 | **`POST /api/backtest/dca`** and **`GET /api/prices`.** Check input with Zod. | M | L1-BE-1, L1-BE-3 | A | Prototype |
-| L1-BE-5 | **Saved backtests.** List, save, and delete. The server runs the backtest again before saving, so the stats are always ours. | M | L0-BE-4, L1-BE-4 | B | To do |
-| L1-FE-1 | **Strategy form** with React Hook Form and Zod. | M | INFRA-4 | C | Prototype |
-| L1-FE-2 | **Stat cards** for the six core stats. | S | L1-FE-1 | C | Prototype |
-| L1-FE-3 | **Price chart** with candlesticks and buy markers. | M | L1-BE-4 | C | Prototype |
-| L1-FE-4 | **Equity curve.** | S | L1-BE-4 | C | Prototype |
-| L1-FE-5 | **Saved backtests page.** Replaces `localStorage` from the prototype. | M | L1-BE-5, L0-FE-3 | C | To do |
+| L1-BE-1 | **Price model and first load.** Store one year of daily BTC candles, built from hourly CoinGecko prices. Unique on `symbol` + `date`. Running the script twice must not create duplicates. | L | INFRA-2, INFRA-3 | B | Done |
+| L1-BE-2 | **Daily price update.** Add missing days once a day and when the server starts. Skip today, because its candle is not finished. | M | L1-BE-1 | B | Done |
+| L1-BE-3 | **Backtest engine** that follows the [simulation rules](requirements.md#6-simulation-rules). A pure function with unit tests, including the [worked example](back-end-guide.md#worked-example). | L | — | A | Done |
+| L1-BE-4 | **`POST /api/backtest/dca`** and **`GET /api/prices`.** Check input with Zod. | M | L1-BE-1, L1-BE-3 | A | Done |
+| L1-BE-5 | **Saved backtests.** List, save, and delete. The server runs the backtest again before saving, so the stats are always ours. | M | L0-BE-4, L1-BE-4 | B | Done |
+| L1-FE-1 | **Strategy form** with React Hook Form and Zod. | M | INFRA-4 | C | Done |
+| L1-FE-2 | **Stat cards** for the six core stats. | S | L1-FE-1 | C | Done |
+| L1-FE-3 | **Price chart** with candlesticks and buy markers. | M | L1-BE-4 | C | Done |
+| L1-FE-4 | **Equity curve.** | S | L1-BE-4 | C | Done |
+| L1-FE-5 | **Saved backtests page.** Replaces `localStorage` from the prototype. | M | L1-BE-5, L0-FE-3 | C | Done |
 
 **Done when:** "$100 per week into BTC over the past year" runs from our database, matches a spot check by hand, and can be saved and deleted.
 
@@ -132,13 +132,13 @@ How a triggered sell works:
 
 | ID | Task | Size | Needs | Owner | Status |
 |---|---|---|---|---|---|
-| L3-BE-1 | **Cost basis and sell logic.** Record each sale with realized profit. | M | L1-BE-3 | A | Prototype |
-| L3-BE-2 | **Trigger tests:** exactly at the threshold, selling 100%, the cooldown, and a trigger on a day with no purchase. | M | L3-BE-1 | A | To do |
-| L3-BE-3 | **Accept `triggers`** in `POST /api/backtest/dca`, and return both results. | S | L3-BE-1, L1-BE-4 | A | Prototype |
+| L3-BE-1 | **Cost basis and sell logic.** Record each sale with realized profit. | M | L1-BE-3 | A | Done |
+| L3-BE-2 | **Trigger tests:** exactly at the threshold, selling 100%, the cooldown, and a trigger on a day with no purchase. | M | L3-BE-1 | A | Done |
+| L3-BE-3 | **Accept `triggers`** in `POST /api/backtest/dca`, and return both results. | S | L3-BE-1, L1-BE-4 | A | Done |
 | L3-BE-4 | **Portfolio triggers.** *(Stretch)* Compare total value with total cost basis, and sell the same share of every asset. | M | L2-BE-2, L3-BE-1 | A | To do |
-| L3-FE-1 | **Trigger settings** in the strategy form. | S | L1-FE-1 | C | Prototype |
-| L3-FE-2 | **Sell markers** and **side-by-side comparison.** | M | L3-BE-3, L1-FE-3 | C | Prototype |
-| L3-FE-3 | **Trade history table.** | S | L3-BE-3 | D | To do |
+| L3-FE-1 | **Trigger settings** in the strategy form. | S | L1-FE-1 | C | Done |
+| L3-FE-2 | **Sell markers** and **side-by-side comparison.** | M | L3-BE-3, L1-FE-3 | C | Done |
+| L3-FE-3 | **Trade history table.** | S | L3-BE-3 | D | Done |
 
 **Done when:** adding a trigger shows both results, and the chart markers match the trade table.
 
@@ -165,12 +165,12 @@ Read the [AI and MCP guide](level-4-ai-mcp-implementation-guide.md) first. Each 
 
 | ID | Task | Size | Needs | Owner | Status |
 |---|---|---|---|---|---|
-| L5-BE-1 | **League model:** `name`, `symbol`, `startDate`, `endDate`, `inviteCode` (random and unique), `ownerId`, `memberIds`, and `entries`. | S | L0-BE-1 | B | To do |
-| L5-BE-2 | **Create, join, and list leagues.** Joining twice has no extra effect. | M | L5-BE-1, L0-BE-4 | D | To do |
-| L5-BE-3 | **Submit an entry.** Accept only the amount, frequency, and triggers. Use the league's asset and dates, and calculate the ROI on the server. | M | L5-BE-2, L3-BE-3 | D | To do |
-| L5-BE-4 | **Leaderboard.** Highest ROI first; ties go to the lower max drawdown. Return 404 to non-members. | S | L5-BE-3 | D | To do |
-| L5-FE-1 | **Leagues page:** create, join, and list. | M | L5-BE-2, L0-FE-3 | D | To do |
-| L5-FE-2 | **League page:** submit a strategy and see the leaderboard. | M | L5-BE-4 | C | To do |
+| L5-BE-1 | **League model:** `name`, `symbol`, `startDate`, `endDate`, `inviteCode` (random and unique), `ownerId`, `memberIds`, and `entries`. | S | L0-BE-1 | B | Done |
+| L5-BE-2 | **Create, join, and list leagues.** Joining twice has no extra effect. | M | L5-BE-1, L0-BE-4 | D | Done |
+| L5-BE-3 | **Submit an entry.** Accept only the amount, frequency, and triggers. Use the league's asset and dates, and calculate the ROI on the server. | M | L5-BE-2, L3-BE-3 | D | Done |
+| L5-BE-4 | **Leaderboard.** Highest ROI first; ties go to the lower max drawdown. Return 404 to non-members. | S | L5-BE-3 | D | Done |
+| L5-FE-1 | **Leagues page:** create, join, and list. | M | L5-BE-2, L0-FE-3 | D | Done |
+| L5-FE-2 | **League page:** submit a strategy and see the leaderboard. | M | L5-BE-4 | C | Done |
 
 **Done when:** two accounts in one league see the same ranking, and a third account cannot open it.
 
@@ -194,6 +194,8 @@ The target for the rewrite. Change this section first, then the code, so the fro
 | GET | `/api/auth/google/callback` | No | Finish Google login *(stretch)* |
 | GET, PATCH | `/api/users/me` | Yes | View or update your profile |
 | GET | `/api/prices?symbol=&from=&to=` | No | Daily candles |
+| GET | `/api/prices/range?symbol=` | No | First and last stored date for one asset |
+| GET | `/api/prices/symbols` | No | Every asset and its stored date range |
 | POST | `/api/backtest/dca` | No | Run a single-asset backtest |
 | POST | `/api/backtest/portfolio` | No | Run a portfolio backtest *(stretch)* |
 | GET, POST | `/api/backtest/history` | Yes | List or save backtests |
@@ -239,6 +241,24 @@ Result = {
   trades:   [{ date, type: "takeProfit" | "stopLoss", price, units, proceeds, profit }]
 }
 ```
+
+### Other responses
+
+Every list or item is wrapped in a named field.
+
+| Endpoint | Response |
+|---|---|
+| `POST /api/auth/register`, `login`, `refresh` | `{ user, accessToken }`, and the refresh cookie is set. `register` returns 201 |
+| `GET`, `PATCH /api/users/me` | `{ user }`. `user` is `{ id, firstName, lastName, email, createdAt }` |
+| `PATCH /api/users/me` request | `{ firstName?, lastName?, currentPassword?, newPassword? }`. A wrong `currentPassword` is a 400 with `fields.currentPassword` |
+| `GET /api/prices` | `{ symbol, prices: [{ date, open, high, low, close }] }` |
+| `GET /api/prices/range` | `{ symbol, from, to }`. Both are `null` while the first load runs |
+| `GET /api/prices/symbols` | `{ symbols: [{ symbol, from, to }] }` |
+| `GET /api/backtest/history` | `{ items: [{ id, name, config, summary: { plain, withTriggers }, createdAt }] }` |
+| `POST /api/backtest/history` | Request `{ name, config }`, where `config` is the `POST /api/backtest/dca` body. Returns 201 `{ item }` |
+| `GET /api/leagues`, `POST /api/leagues`, `POST /api/leagues/join` | `{ leagues }` or `{ league }`. A league is `{ id, name, symbol, startDate, endDate, inviteCode, memberCount, entryCount, isOwner, hasEntry }` |
+| `PUT /api/leagues/:id/entry` | Request `{ amount, frequency, triggers }`. Returns `{ entry }` |
+| `GET /api/leagues/:id/leaderboard` | `{ league, entries: [{ rank, user: { id, name }, isYou, amount, frequency, triggers, roi, maxDrawdown, finalValue, totalInvested, submittedAt }] }` |
 
 ### Changes from the prototype
 
