@@ -4,7 +4,7 @@
 
 ---
 
-> **Project status (December 10, 2026): all core levels work locally.** Accounts, DCA backtests with charts, take-profit and stop-loss, saved backtests, and Strategy Showdown leagues all run from our own MongoDB price data. Not done yet: deployment and the *(stretch)* features. Task status is in [developer-tasks.md](doc/developer-tasks.md#status).
+> **Project status (December 10, 2026): all core levels work locally.** Accounts, DCA backtests with charts, take-profit and stop-loss, saved backtests, and Strategy Showdown leagues all run from our own MongoDB price data. Ready to deploy with [the deployment guide](doc/deployment.md). Not done yet: the *(stretch)* features. Task status is in [developer-tasks.md](doc/developer-tasks.md#status).
 >
 > **Run it** (Node.js 22.12+; Docker is optional):
 > 1. `cd back-end && cp .env.example .env`, then fill in `COINGECKO_API_KEY` and the two JWT secrets
@@ -377,6 +377,7 @@ React 19 · Node.js · Express 5 · MongoDB · TradingView Lightweight Charts
 |---|---|
 | [`doc/requirements.md`](doc/requirements.md) | Features for every level, with acceptance criteria and simulation rules |
 | [`doc/developer-tasks.md`](doc/developer-tasks.md) | Task breakdown with IDs, owners, timeline, and the API contract |
+| [`doc/deployment.md`](doc/deployment.md) | Step-by-step deployment to MongoDB Atlas, Render, and Vercel |
 | [`doc/back-end-guide.md`](doc/back-end-guide.md) | Express structure, price data, backtest engine, and authentication |
 | [`doc/knowledge-tech-stack.md`](doc/knowledge-tech-stack.md) | Beginner's guide to every tool, with links |
 | [`doc/level-4-ai-mcp-implementation-guide.md`](doc/level-4-ai-mcp-implementation-guide.md) | Step-by-step guide to the AI advisor and MCP |

@@ -11,6 +11,9 @@ function loadEnv() {
         'Copy back-end/.env.example to back-end/.env and fill them in.',
     );
   }
+  if (process.env.NODE_ENV === 'production' && process.env.MONGODB_URI === 'memory') {
+    throw new Error('MONGODB_URI=memory is for development only. Set it to a MongoDB Atlas connection string.');
+  }
   if (process.env.JWT_SECRET === process.env.JWT_REFRESH_SECRET) {
     throw new Error('JWT_SECRET and JWT_REFRESH_SECRET must be different.');
   }
