@@ -1,0 +1,20 @@
+# Local MongoDB for development: docker compose up -d
+# Then set MONGODB_URI=mongodb://localhost:27017/bearcharts in .env.
+services:
+  mongo:
+    image: mongo:8
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+
+  # Optional, for AI rate limiting (Level 4). Start with: docker compose --profile redis up -d
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    profiles: ["redis"]
+
+volumes:
+  mongo-data:

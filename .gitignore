@@ -5,3 +5,4 @@ node_modules/
 .cookies.txt
 .DS_Store
 dist/
+.data/
