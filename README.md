@@ -2,20 +2,23 @@
 
 > A paper-trading and backtesting web app for Bitcoin. Design an investment plan, test it on real price history, and ask an AI advisor to explain the results.
 
----
+> [!IMPORTANT]
+> BearCharts is an educational project, not financial advice. Backtests show hypothetical results from historical data; past performance does not predict future results.
 
-> **Project status (December 10, 2026): all core levels work locally.** Accounts, DCA backtests with charts, take-profit and stop-loss, saved backtests, and the AI advisor all run from our own MongoDB price data. Ready to deploy with [the deployment guide](doc/deployment.md). Not done yet: advisor tools (MCP) and the other *(stretch)* features. Task status is in [developer-tasks.md](doc/developer-tasks.md#status).
+> [!NOTE]
+> **Project status (December 10, 2026):** Core levels run locally, including accounts, DCA backtests, charts, take-profit/stop-loss, saved backtests, and the AI advisor using MongoDB price data. Deployment steps are in [the deployment guide](doc/deployment.md). MCP advisor tools and other stretch features are still in progress; see [task status](doc/developer-tasks.md#status).
 >
-> **Run it** (Node.js 22.12+; Docker is optional):
-> 1. `cd back-end && cp .env.example .env`, then fill in `COINGECKO_API_KEY` and the two JWT secrets. Add `OPENAI_API_KEY` to turn on the AI advisor
-> 2. `npm install && npm run dev`. The first start loads a year of BTC and ETH prices, which takes about a minute
-> 3. In a second terminal: `cd front-end && npm install && npm run dev`, then open http://localhost:5173
+> **Quick start** · Node.js 22.12+ · Docker optional
+> 1. In `back-end/`, copy `.env.example` to `.env` and set `COINGECKO_API_KEY`, `JWT_SECRET`, and `JWT_REFRESH_SECRET`. Add `OPENAI_API_KEY` to enable the advisor.
+> 2. Run `npm install` and `npm run dev` in `back-end/`. The first start loads a year of BTC and ETH prices and may take about a minute.
+> 3. In another terminal, run `npm install` and `npm run dev` in `front-end/`, then open [http://localhost:5173](http://localhost:5173).
 
 ---
 
 ## Table of Contents
 
 - [About BearCharts](#about-bearcharts)
+- [Feature Checklist](#feature-checklist)
 - [Planned Features](#planned-features)
 - [Tech Stack](#tech-stack)
 - [System Architecture](#system-architecture)
@@ -26,6 +29,17 @@
 - [Talking About This Project](#talking-about-this-project)
 - [Documentation](#documentation)
 - [Project Score (Targets)](#project-score-targets)
+
+## Feature Checklist
+
+- [x] Account registration and login
+- [x] DCA backtests and performance statistics
+- [x] Take-profit and stop-loss rules
+- [x] Price and portfolio charts
+- [x] Saved backtests
+- [x] AI advisor with streamed responses
+- [ ] AI advisor tools through MCP
+- [ ] Multi-asset portfolios and additional asset classes
 
 ---
 
@@ -133,37 +147,16 @@ Versions are listed for packages already in the repo.
 
 ## System Architecture
 
-```
-┌─────────────────────────────────────────────────────────┐
-│               Browser (React app, port 5173)            │
-│                                                         │
-│  Pages: Backtest + AI Advisor · Login · History ·       │
-│         Settings                                        │
-│                                                         │
-│  State: TanStack Query (server) + React (UI)            │
-│  Forms: React Hook Form + Zod validation                │
-└────────────────────────────┬────────────────────────────┘
-                             │  HTTP/REST + SSE (AI answers)
-                             ▼
-┌─────────────────────────────────────────────────────────┐
-│                Express Server (port 3001)               │
-│                                                         │
-│  Pipeline: Parse → requireAuth → validate → Route       │
-│            → Service → errorHandler                     │
-│                                                         │
-│  Modules:                                               │
-│  ┌──────┐ ┌────────┐ ┌──────────┐ ┌──────┐              │
-│  │ Auth │ │ Prices │ │ Backtest │ │  AI  │              │
-│  └──────┘ └────────┘ └──────────┘ └──────┘              │
-└───────┬────────────────────┬────────────────────┬───────┘
-        │                    │ daily price job    │ optional
-        ▼                    ▼                    ▼
-  ┌───────────┐     ┌─────────────────┐    ┌─────────────┐
-  │  MongoDB  │     │   Market APIs   │    │   OpenAI    │
-  │  prices   │     │   CoinGecko     │    │  MCP tools  │
-  │  users    │     │   Massive       │    └─────────────┘
-  │  history  │     │   (stretch)     │
-  └───────────┘     └─────────────────┘
+```mermaid
+flowchart LR
+    Browser[React app<br/>Vite :5173] -->|HTTP / REST + SSE| API[Express API<br/>:3001]
+    API --> Auth[Accounts and users]
+    API --> Backtest[Backtest engine]
+    API --> Prices[Price service]
+    API --> Advisor[AI advisor]
+    Prices --> DB[(MongoDB)]
+    Prices --> CoinGecko[CoinGecko API]
+    Advisor --> Model[OpenAI-compatible model API]
 ```
 
 ---
@@ -274,6 +267,11 @@ npm run dev                 # Runs on http://localhost:5173
 
 The planned endpoints. Request and response shapes are in the [API contract](doc/developer-tasks.md#api-contract).
 
+<details>
+<summary>Show API endpoints</summary>
+
+The routes below describe the API surface documented for the project. Stretch routes are marked.
+
 | Method | Endpoint | Auth | Description |
 |---|---|---|---|
 | `POST` | `/api/auth/register` | Public | Create account |
@@ -290,6 +288,8 @@ The planned endpoints. Request and response shapes are in the [API contract](doc
 | `GET` | `/api/auth/google/callback` | Public | Finish Google login *(stretch)* |
 | `GET` | `/api/ai/status` | Public | Whether the AI advisor is turned on |
 | `POST` | `/api/ai/analyze` | JWT | Stream an AI answer about a backtest |
+
+</details>
 
 ---
 
@@ -353,6 +353,9 @@ React 19 · Node.js · Express 5 · MongoDB · TradingView Lightweight Charts
 
 ### Interview Practice
 
+<details>
+<summary>Show interview questions and talking points</summary>
+
 | Question | What to Talk About |
 |---|---|
 | *"How does login work in your app?"* | Dual tokens, HttpOnly cookies, restoring a session after refresh |
@@ -362,6 +365,8 @@ React 19 · Node.js · Express 5 · MongoDB · TradingView Lightweight Charts
 | *"How do you know the results are correct?"* | Pure function, hand-checked example, edge-case tests |
 | *"How do you stop the AI from making things up?"* | The server builds its data from a fresh backtest; rules in the system prompt; tests check the numbers |
 | *"Where does state live in your React app?"* | TanStack Query for server data, React state for the UI |
+
+</details>
 
 ---
 
