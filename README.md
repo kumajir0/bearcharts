@@ -127,7 +127,7 @@ Versions are listed for packages already in the repo.
 |---|---|
 | CoinGecko (free Demo key) | BTC, ETH, SOL historical prices |
 | Massive, formerly Polygon.io *(stretch)* | AAPL, TSLA historical daily prices |
-| OpenAI (paid, optional) | AI advisor |
+| Google Gemini (free tier) or OpenAI | AI advisor, through the OpenAI-compatible API |
 
 ---
 
@@ -263,8 +263,9 @@ npm run dev                 # Runs on http://localhost:5173
 | `COINGECKO_API_KEY` | Yes | CoinGecko Demo key |
 | `MASSIVE_API_KEY` | For stocks | Massive key |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | For Google login | Google Cloud Console credentials |
-| `OPENAI_API_KEY` | For AI | OpenAI API key. Without it the advisor says it is not available |
-| `OPENAI_MODEL` | No | Model for the advisor (default `gpt-4.1-mini`) |
+| `OPENAI_API_KEY` | For AI | Key for an OpenAI-compatible API. We use a free Google Gemini key. Without it the advisor says it is not available |
+| `OPENAI_BASE_URL` | For Gemini | `https://generativelanguage.googleapis.com/v1beta/openai`. Leave it out for OpenAI |
+| `OPENAI_MODEL` | No | `gemini-3.5-flash-lite` with Gemini. The default is OpenAI's `gpt-4.1-mini` |
 | `REDIS_URL` | No | Redis connection for rate limiting |
 
 ---
