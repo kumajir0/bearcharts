@@ -59,7 +59,7 @@ All core levels work from our own database and follow the [API contract](#api-co
 | INFRA-2 | **Docker Compose** for local MongoDB, with Redis as an optional service. | S | — | B | Done |
 | INFRA-3 | **Server structure.** Move the prototype into the folders in the [back-end guide](back-end-guide.md#2-project-structure), and add the database connection, error handler, and `GET /api/health`. | M | INFRA-1 | A | Done |
 | INFRA-4 | **Client structure.** Add React Router, TanStack Query, Tailwind, and the `/api` proxy from [FRONTEND_ARCHITECTURE.md](../front-end/docs/FRONTEND_ARCHITECTURE.md). | M | INFRA-1 | C | Done |
-| INFRA-5 | **Deploy** the client to Vercel, the server to Render, and the database to MongoDB Atlas. | M | Core levels | D | Ready: `render.yaml`, `vercel.json`, and the [deployment guide](deployment.md) added |
+| INFRA-5 | **Deploy** the client to Vercel, the server to Render, and the database to MongoDB Atlas. | M | Core levels | D | Ready: `vercel.json` and the [deployment guide](deployment.md) added |
 | INFRA-6 | **Swagger page** at `/api/docs`. *(Stretch)* | S | INFRA-3 | D | To do |
 
 **Done when:** a teammate can clone the repo and run the app by following the README, and `git ls-files` shows no `.env` or `node_modules`.
